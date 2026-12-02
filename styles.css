@@ -1308,3 +1308,32 @@ body { font-variant-numeric: lining-nums; }
 }
 @media (prefers-reduced-motion: reduce) { .op-cell { transition: none; } }
 @media print { .qcheck, .onepage { display: none; } }
+
+/* Fractional CFO page + homepage teaser (2 Dec 2026) */
+.cfo-teaser { display: grid; grid-template-columns: 1fr auto; gap: 4px 24px; align-items: center; margin-top: 32px; padding: 22px clamp(20px, 3vw, 32px); border: 1px solid rgba(201,164,108,.45); color: var(--on-dark); text-decoration: none; position: relative; transition: border-color .3s, background .3s; }
+.cfo-teaser:hover { border-color: var(--gold-on-dark); background: rgba(255,255,255,.03); }
+.cfo-teaser .hub-kicker { color: var(--gold-on-dark); grid-column: 1; }
+.cfo-teaser-title { grid-column: 1; font-family: var(--serif); font-size: clamp(26px, 2.6vw, 32px); color: #fff; line-height: 1.1; }
+.cfo-teaser-text { grid-column: 1; font-size: 15px; color: var(--on-dark-muted); }
+.cfo-teaser .hub-go { grid-column: 2; grid-row: 1 / span 3; font-size: 26px; }
+.cfo-teaser:hover .hub-go { transform: translateX(6px); }
+.cfo-way h3 { font-family: var(--serif); font-weight: 500; font-size: 30px; margin-bottom: 10px; }
+.cfo-way ul, .cfo-area ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 15px; line-height: 1.55; }
+.cfo-way li + li, .cfo-area li + li { margin-top: 6px; }
+.cfo-k { margin: 18px 0 8px !important; font-size: 11px !important; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--gold) !important; }
+.cfo-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.cfo-area h3 { font-size: 18px; margin-bottom: 10px; }
+@media (max-width: 960px) { .cfo-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 600px) { .cfo-grid { grid-template-columns: 1fr; } }
+.cfo-steps { list-style: none; counter-reset: cs; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--charcoal); }
+.cfo-steps li { counter-increment: cs; padding: 20px 20px 8px 0; display: flex; flex-direction: column; gap: 6px; }
+.cfo-steps li + li { padding-left: 20px; border-left: 1px solid var(--line); }
+.cfo-steps li::before { content: "0" counter(cs); font-family: var(--serif); font-size: 30px; color: var(--gold); line-height: 1; }
+.cfo-steps b { font-size: 17px; }
+.cfo-steps span { font-size: 15px; color: var(--muted); line-height: 1.5; }
+@media (max-width: 900px) { .cfo-steps { grid-template-columns: 1fr 1fr; } .cfo-steps li:nth-child(3) { padding-left: 0; border-left: 0; } .cfo-steps li:nth-child(n+3) { border-top: 1px solid var(--line); } }
+@media (max-width: 520px) { .cfo-steps { grid-template-columns: 1fr; } .cfo-steps li:nth-child(n) { padding-left: 0; border-left: 0; } .cfo-steps li + li { border-top: 1px solid var(--line); } }
+.cfo-limits { margin-top: 40px; }
+.cfo-limits p { color: var(--muted); font-size: 15px; margin: 0; }
+.cfo-cta { grid-column: 1 / -1; }
+.page-hero .eyebrow { color: var(--on-dark-muted); }

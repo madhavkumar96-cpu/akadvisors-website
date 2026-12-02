@@ -23,6 +23,7 @@ var AK_CONFIG = {
     "Refinance or rate reset",
     "NBFC or structured debt",
     "Debt resolution (restructuring or one-time settlement)",
+    "Fractional CFO (retainer or project)",
     "Other advisory (corporate, tax, regulatory, M&A)",
     "Not sure yet: need advice"
   ],
