@@ -24,7 +24,8 @@ var AK_CONFIG = {
     "NBFC or structured debt",
     "Debt resolution (restructuring or one-time settlement)",
     "Fractional CFO (retainer or project)",
-    "Other advisory (corporate, tax, regulatory, M&A)",
+    "India entry or GCC set-up",
+    "Other advisory (corporate, tax, accounting, M&A)",
     "Not sure yet: need advice"
   ],
   timings: ["Within 1 month", "1–3 months", "3–6 months", "Just exploring"],
