@@ -1337,3 +1337,11 @@ body { font-variant-numeric: lining-nums; }
 .cfo-limits p { color: var(--muted); font-size: 15px; margin: 0; }
 .cfo-cta { grid-column: 1 / -1; }
 .page-hero .eyebrow { color: var(--on-dark-muted); }
+
+/* 9-item nav: keep the CTA on one line on mid-size desktops */
+.site-nav .btn { white-space: nowrap; }
+@media (min-width: 1281px) and (max-width: 1480px) {
+  .site-nav { gap: 18px; }
+  .site-nav ul { gap: 14px; }
+  .site-nav ul a { font-size: 14px; }
+}
