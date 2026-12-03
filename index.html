@@ -29,7 +29,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=2bf9a01">
+  <link rel="stylesheet" href="styles.css?v=fix1203">
 
   <!-- Structured data: no physical address by design -->
   <script type="application/ld+json">
@@ -161,10 +161,6 @@
     #track-title { scroll-margin-top: 100px; }
     @media (max-width: 680px) {
       #services .svc-table, .advisory-pair { grid-template-columns: 1fr; }
-    }
-    @media (prefers-reduced-motion: no-preference) {
-      .gantt.animate-bars .g-bar { transform: scaleX(0); transform-origin: left; }
-      .gantt.animate-bars.bars-visible .g-bar { transform: scaleX(1); transition: transform 650ms ease-out; }
     }
   </style>
 </head>
@@ -750,20 +746,6 @@
       if ("requestIdleCallback" in window) requestIdleCallback(loadCompass, {timeout: 2500});
       else setTimeout(loadCompass, 750);
     }, {once: true});
-  </script>
-  <script>
-    (function () {
-      var gantt = document.querySelector(".gantt");
-      if (!gantt || !("IntersectionObserver" in window) || !matchMedia("(prefers-reduced-motion: no-preference)").matches) return;
-      if (gantt.getBoundingClientRect().top < innerHeight) return;
-      gantt.classList.add("animate-bars");
-      var observer = new IntersectionObserver(function (entries) {
-        if (!entries[0].isIntersecting) return;
-        gantt.classList.add("bars-visible");
-        observer.disconnect();
-      }, {threshold: 0.15});
-      observer.observe(gantt);
-    }());
   </script>
   <script>
     document.addEventListener("DOMContentLoaded", function () {

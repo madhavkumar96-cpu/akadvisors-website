@@ -1358,3 +1358,8 @@ body { font-variant-numeric: lining-nums; }
 @media (prefers-reduced-motion: no-preference) {
   .btn:not(:disabled):not([aria-disabled="true"]):active { translate: 0 1px; }
 }
+
+/* Fixes 3 Dec: form step button, consent row, link on dark */
+#enquiry-mount [hidden] { display: none !important; }
+.field-check label { flex: 1 1 0; min-width: 0; }
+.section-dark .other-head p a { color: var(--on-dark); text-decoration-color: var(--gold-on-dark, #C9A46C); text-underline-offset: 3px; }
