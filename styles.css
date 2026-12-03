@@ -1363,3 +1363,32 @@ body { font-variant-numeric: lining-nums; }
 #enquiry-mount [hidden] { display: none !important; }
 .field-check label { flex: 1 1 0; min-width: 0; }
 .section-dark .other-head p a { color: var(--on-dark); text-decoration-color: var(--gold-on-dark, #C9A46C); text-underline-offset: 3px; }
+
+/* Homepage refinements 3 Dec (moved from index.html inline styles; palette tokens only) */
+#services .svc-row, .advisory-pair .cfo-teaser { display: block; padding: clamp(18px, 3vw, 32px); margin: 0; border: 1px solid rgba(255,255,255,.18); background: rgba(255,255,255,.04); color: var(--on-dark); transition: background-color .2s ease, border-color .2s ease; }
+#services .svc-row:hover, .advisory-pair a:is(:hover,:focus-visible) { background: rgba(255,255,255,.08); border-color: var(--gold-on-dark, #C9A46C); }
+@media (min-width: 1050px) { .hero .hero-copy h1 { font-size: clamp(56px, 5.1vw, 76px); } }
+@media (max-width: 640px) {
+  /* Shorter phone page: compact steps */
+  .steps-7 { row-gap: 0; }
+  .steps-7 .step:nth-child(n) { padding: 16px 0; }
+  .steps-7 .step-head { display: grid; grid-template-columns: auto 1fr auto; align-items: center; column-gap: 12px; margin-bottom: 6px; }
+  .steps-7 .step-head .step-num { margin: 0; }
+  .steps-7 .step-head h3 { margin: 0; }
+  .steps-7 .step-head .step-weeks { margin: 0; text-align: right; }
+  .steps-7 .step > p { font-size: 15px; margin: 0; }
+  /* Mandates swipe sideways instead of stacking */
+  .mandates .grid-2, .sides .grid-2, #insights .hub { display: grid; grid-auto-flow: column; grid-auto-columns: 86%; grid-template-columns: none; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; padding-bottom: 8px; -webkit-overflow-scrolling: touch; }
+  .mandates .grid-2 > *, .sides .grid-2 > *, #insights .hub > * { scroll-snap-align: start; }
+  #insights .hub { margin-top: 24px; }
+  /* Form straight after the contact heading */
+  .contact-inner { gap: 24px; }
+  .contact-copy { display: contents; }
+  .contact-copy > h2 { order: 1; }
+  .contact-copy > h2 + p { order: 2; }
+  .contact-action { order: 3; }
+  .contact-copy > :not(h2):not(h2 + p) { order: 4; }
+  .onepage .op-legend { display: none; }
+  #services .svc-row, .advisory-pair .cfo-teaser { padding: 18px; }
+}
+.section-dark .home-disclosure { border-color: rgba(255,255,255,.18); }

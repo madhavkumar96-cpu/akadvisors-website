@@ -303,7 +303,7 @@ var AK_CONFIG = {
     dialog.className = "book-dialog";
     dialog.setAttribute("aria-labelledby", "book-title");
     dialog.innerHTML =
-      '<div class="book-head"><div><p class="eyebrow">Confidential</p><h2 id="book-title">Get your free fundability view</h2>' +
+      '<div class="book-head"><div><p class="eyebrow">Confidential</p><h2 id="book-title">Request a confidential callback</h2>' +
       '<p class="form-sub">Share a few details and we will call you to arrange a confidential discussion.</p></div>' +
       '<button type="button" class="book-close" aria-label="Close"><span aria-hidden="true">×</span></button></div>';
     dialog.appendChild(buildForm("dialog"));
@@ -337,7 +337,7 @@ var AK_CONFIG = {
   bar.setAttribute("role", "region");
   bar.setAttribute("aria-label", "Quick contact");
   bar.innerHTML =
-    '<a class="btn mobile-cta-book" href="' + (mount ? "#contact" : "index.html#contact") + '" data-book>Free fundability view</a>' +
+    '<a class="btn mobile-cta-book" href="' + (mount ? "#contact" : "index.html#contact") + '" data-book>Request a callback</a>' +
     '<a class="mobile-cta-icon" href="tel:' + C.phoneE164 + '" aria-label="Call ' + C.phoneDisplay + '">' +
       '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></a>' +
     '<a class="mobile-cta-icon" href="https://wa.me/' + C.whatsapp + '" target="_blank" rel="noopener" aria-label="Message us on WhatsApp">' +
@@ -432,7 +432,7 @@ var AK_CONFIG = {
         '<div class="qc-col"><p class="qc-k">Where it usually fits</p><p>' + k.lenders(a) + "</p></div>" +
         '<div class="qc-col"><p class="qc-k">What lenders look at first</p><ul>' + k.look.map(function (l) { return "<li>" + l + "</li>"; }).join("") + "</ul></div>" +
         (flags.length ? '<div class="qc-col qc-flags"><p class="qc-k">Worth knowing</p><ul>' + flags.map(function (l) { return "<li>" + l + "</li>"; }).join("") + "</ul></div>" : "") +
-        '<div class="qc-actions"><a class="btn" href="#contact" data-book data-book-type="' + esc(k.label) + '"' + (a > 0 ? ' data-book-amount="' + a + '"' : "") + ' data-book-details="' + esc(details) + '">Get your free fundability view</a>' +
+        '<div class="qc-actions"><a class="btn" href="#contact" data-book data-book-type="' + esc(k.label) + '"' + (a > 0 ? ' data-book-amount="' + a + '"' : "") + ' data-book-details="' + esc(details) + '">Request a confidential callback</a>' +
         '<a class="text-link" href="resources.html?docs=' + k.docs + '#documents">Documents you will need →</a></div>';
     };
     qc.addEventListener("input", runQC);
