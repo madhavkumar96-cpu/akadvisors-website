@@ -25,6 +25,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <style>
+    @media (max-width: 820px) {
+      .table-scroll.can-scroll tr > :first-child { position: sticky; left: 0; background: var(--grey, #f6f7f9); box-shadow: 1px 0 var(--line, #d6dde4); }
+      .table-scroll.can-scroll thead tr > :first-child { z-index: 1; }
+    }
+  </style>
 </head>
 <body class="dark-top">
   <a class="skip-link" href="#main">Skip to content</a>
