@@ -143,7 +143,8 @@
   </script>
   <style>
     @media (min-width: 1050px) {
-      .hero-copy { width: min(57vw, 820px); max-width: none; }
+      .hero-inner { grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); }
+      .hero-copy { width: 100%; max-width: none; }
       .hero-copy h1 { max-width: 100%; }
     }
     #services .svc-table, .advisory-pair { display: grid; gap: 16px; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-block: 20px; padding: 0; }
@@ -763,6 +764,55 @@
       }, {threshold: 0.15});
       observer.observe(gantt);
     }());
+  </script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      var form = document.querySelector("#enquiry-mount form.enquiry");
+      if (!form) return;
+      var step = form.querySelector('[data-step="form"]');
+      var first = ["name", "mobile", "amount"].map(function (name) {
+        return form.elements.namedItem(name);
+      });
+      var next = document.createElement("button");
+      next.type = "button";
+      next.className = "btn btn-block";
+      next.textContent = "Continue";
+      var details = document.createElement("div");
+      details.hidden = true;
+      var firstFields = first.map(function (input) { return input.closest(".field"); });
+      step.insertBefore(details, firstFields[0].parentNode);
+      var extra = ["company", "email", "loan_type", "timing"].map(function (name) {
+        return form.elements.namedItem(name).closest(".field");
+      });
+      firstFields.forEach(function (field) { step.insertBefore(field, details); });
+      step.insertBefore(next, details);
+      extra.forEach(function (field) { details.appendChild(field); });
+      var submit = step.querySelector('button[type="submit"]');
+      [step.querySelector(".more-details"), step.querySelector(".field-check"), step.querySelector(".form-hint"), submit, step.querySelector(".form-status")].forEach(function (node) {
+        if (node) details.appendChild(node);
+      });
+      function advance() {
+        var phone = first[1];
+        var amount = first[2];
+        var digits = phone.value.replace(/\D/g, "").replace(/^(91|0)(?=\d{10}$)/, "");
+        phone.setCustomValidity(!phone.value || /^[6-9]\d{9}$/.test(digits) ? "" : "Enter a valid 10-digit Indian mobile number.");
+        amount.setCustomValidity(!amount.value || Number(amount.value) > 0 ? "" : "Enter an amount greater than zero.");
+        if (!first.every(function (field) { return field.reportValidity(); })) return;
+        details.hidden = false;
+        next.hidden = true;
+        form.elements.namedItem("loan_type").focus();
+      }
+      next.addEventListener("click", advance);
+      form.addEventListener("submit", function (event) {
+        if (!details.hidden) return;
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        advance();
+      }, true);
+      first.slice(1).forEach(function (field) {
+        field.addEventListener("input", function () { field.setCustomValidity(""); });
+      });
+    });
   </script>
 </body>
 </html>
