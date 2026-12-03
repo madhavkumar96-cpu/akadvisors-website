@@ -1392,3 +1392,20 @@ body { font-variant-numeric: lining-nums; }
   #services .svc-row, .advisory-pair .cfo-teaser { padding: 18px; }
 }
 .section-dark .home-disclosure { border-color: rgba(255,255,255,.18); }
+
+/* UI/UX audit fixes 3 Dec */
+:root { --gold-text: #8A6A3B; }
+.step-weeks, .mandate-dl dt, .op-cell small, .hub-go { color: var(--gold-text); }
+.qc-k, .cfo-k { color: var(--gold-text) !important; }
+.section-dark :is(.step-weeks, .mandate-dl dt, .hub-go), .section-dark :is(.qc-k, .cfo-k) { color: var(--gold-on-dark, #C9A46C) !important; }
+.qc-actions .text-link { display: inline-block; padding-block: 9px; }
+.form-steps { margin: 0 0 12px; font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--slate); }
+.swipe-hint { display: none; }
+@media (max-width: 640px) {
+  .swipe-hint { display: block; margin: 0 0 8px; font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--slate); }
+  .swipe-hint::after { content: " \2192"; color: var(--gold-text); }
+  .section-dark .swipe-hint { color: var(--on-dark-muted); }
+  .qc-k, .cfo-k { font-size: 12px !important; }
+  .mandate-dl dt { font-size: 12px; }
+  .tool-note, .mandates-note, .principles-foot, .qc-disclaimer, .snap-meta { font-size: 14px; }
+}

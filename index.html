@@ -29,7 +29,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=ref1203">
+  <link rel="stylesheet" href="styles.css?v=ux1203">
 
   <!-- Structured data: no physical address by design -->
   <script type="application/ld+json">
@@ -151,7 +151,7 @@
     #services .svc-row h3 { margin: 0 0 8px; }
     .advisory-pair .cfo-teaser-title, .advisory-pair .cfo-teaser-text { display: block; }
     .home-disclosure { border: 1px solid currentColor; padding: 14px 18px; }
-    .home-disclosure > summary { cursor: pointer; font-weight: 600; }
+    .home-disclosure > summary { cursor: pointer; font-weight: 600; padding-block: 9px; }
     .home-disclosure[open] > summary { margin-bottom: 16px; }
     #partners .partner-photo { width: min(100%, 200px); height: auto; aspect-ratio: 1; object-fit: cover; }
     #partners .partner { padding: clamp(16px, 2vw, 26px); }
@@ -207,7 +207,7 @@
           <ul class="hero-proof" aria-label="Why borrowers work with us">
             <li><strong>On your side only</strong><span>Paid by you under an agreed mandate, never by lenders</span></li>
             <li><strong>Lenders in parallel</strong><span>Three to five lenders see your file at once, and every offer is compared on one page</span></li>
-            <li><strong>Experienced team</strong><span>Private equity finance and transaction advisory experience</span></li>
+            <li><strong>Experienced team</strong><span>27 years as a private equity CFO; deal advisory at KPMG India and EY-Parthenon</span></li>
           </ul>
         </div>
 
@@ -745,6 +745,15 @@
     }, {once: true});
   </script>
   <script>
+    document.querySelectorAll(".mandates .grid-2, .sides .grid-2, #insights .hub").forEach(function (row) {
+      var hint = document.createElement("p");
+      hint.className = "swipe-hint";
+      hint.setAttribute("aria-hidden", "true");
+      hint.textContent = "Swipe for more";
+      row.parentNode.insertBefore(hint, row);
+    });
+  </script>
+  <script>
     document.addEventListener("DOMContentLoaded", function () {
       var form = document.querySelector("#enquiry-mount form.enquiry");
       if (!form) return;
@@ -765,6 +774,14 @@
       });
       firstFields.forEach(function (field) { step.insertBefore(field, details); });
       step.insertBefore(next, details);
+      var step1 = document.createElement("p");
+      step1.className = "form-steps";
+      step1.textContent = "Step 1 of 2: how to reach you";
+      step.insertBefore(step1, firstFields[0]);
+      var step2 = document.createElement("p");
+      step2.className = "form-steps";
+      step2.textContent = "Step 2 of 2: about the financing (only Loan requirement and consent are required)";
+      details.appendChild(step2);
       extra.forEach(function (field) { details.appendChild(field); });
       var submit = step.querySelector('button[type="submit"]');
       [step.querySelector(".more-details"), step.querySelector(".field-check"), step.querySelector(".form-hint"), submit, step.querySelector(".form-status")].forEach(function (node) {
