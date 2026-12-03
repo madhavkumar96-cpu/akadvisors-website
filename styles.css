@@ -1345,3 +1345,16 @@ body { font-variant-numeric: lining-nums; }
   .site-nav ul { gap: 14px; }
   .site-nav ul a { font-size: 14px; }
 }
+
+/* Homepage proof hierarchy and financial figures */
+@media (min-width: 1001px) {
+  .hero-proof { grid-template-columns: minmax(0, 1.45fr) repeat(2, minmax(0, 1fr)); }
+}
+.hero-proof li:first-child strong { font-size: 17px; }
+.fee-seg b, .snap-value, .rate-tile .snap-value, :is(#policy, #history, #ladder, #world) table td:not(:first-child) {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .btn:not(:disabled):not([aria-disabled="true"]):active { translate: 0 1px; }
+}
