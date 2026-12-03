@@ -141,6 +141,32 @@
   ]
 }
   </script>
+  <style>
+    @media (min-width: 1050px) {
+      .hero-inner { grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); }
+      .hero-copy { width: 100%; max-width: none; }
+      .hero-copy h1 { max-width: 100%; }
+    }
+    #services .svc-table, .advisory-pair { display: grid; gap: 16px; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-block: 20px; padding: 0; }
+    #services .svc-row, .advisory-pair .cfo-teaser { display: block; padding: clamp(18px, 3vw, 32px); margin: 0; border: 1px solid #596774; background: #26323b; color: #f4f6f8; }
+    #services .svc-row:hover, .advisory-pair a:is(:hover,:focus-visible) { background: #344451; border-color: #a4b3c0; }
+    #services .svc-row h3 { margin: 0 0 8px; }
+    .advisory-pair .cfo-teaser-title, .advisory-pair .cfo-teaser-text { display: block; }
+    .home-disclosure { border: 1px solid currentColor; padding: 14px 18px; }
+    .home-disclosure > summary { cursor: pointer; font-weight: 600; }
+    .home-disclosure[open] > summary { margin-bottom: 16px; }
+    #partners .partner-photo { width: min(100%, 200px); height: auto; aspect-ratio: 1; object-fit: cover; }
+    #partners .partner { padding: clamp(16px, 2vw, 26px); }
+    #partners :is(.track,.mandates) { margin-top: 30px; }
+    #track-title { scroll-margin-top: 100px; }
+    @media (max-width: 680px) {
+      #services .svc-table, .advisory-pair { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .gantt.animate-bars .g-bar { transform: scaleX(0); transform-origin: left; }
+      .gantt.animate-bars.bars-visible .g-bar { transform: scaleX(1); transition: transform 650ms ease-out; }
+    }
+  </style>
 </head>
 <body class="dark-top">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -163,16 +189,10 @@
       <nav class="site-nav" id="site-nav" aria-label="Primary">
         <ul>
           <li><a href="#services">Services</a></li>
-          <li><a href="fractional-cfo.html">Fractional CFO</a></li>
-          <li><a href="india-setup.html">India Set-up</a></li>
           <li><a href="#approach">Our Approach</a></li>
-          <li><a href="#partners">Team</a></li>
-          <li><a href="markets.html">Rates &amp; News</a></li>
-          <li><a href="tools.html">Tools</a></li>
-          <li><a href="resources.html">Resources</a></li>
-          <li><a href="#contact">Contact</a></li>
+          <li><a href="#partners">About</a></li>
         </ul>
-        <a class="btn btn-small" href="#contact" data-book>Request a callback</a>
+        <a class="btn btn-small" href="#contact">Request a confidential callback</a>
       </nav>
     </div>
   </header>
@@ -187,47 +207,20 @@
           <h1 id="hero-title">Debt arrangement for businesses in India</h1>
           <p class="lede">Loans of ₹5 crore and above, prepared the way a credit committee reads them and placed with the right lenders.</p>
           <div class="hero-actions">
-            <a class="btn" href="#contact" data-book>Get a free fundability view</a>
+            <a class="btn" href="#contact">Request a confidential callback</a>
             <a class="text-link" href="#services">Explore our services <span aria-hidden="true">→</span></a>
           </div>
-          <p class="hero-micro">Free and confidential · We call you within one business day</p>
+          <p class="hero-micro">Confidential first discussion · No charge for the initial fundability view</p>
           <ul class="hero-proof" aria-label="Why borrowers work with us">
             <li><strong>On your side only</strong><span>Paid by you under an agreed mandate, never by lenders</span></li>
             <li><strong>Lenders in parallel</strong><span>Three to five lenders see your file at once, and every offer is compared on one page</span></li>
-            <li><strong>Experienced team</strong><span>27 years as a private equity CFO, US$500 mn+ of investments closed; deal advisory at KPMG India and EY-Parthenon</span></li>
+            <li><strong>Experienced team</strong><span>Private equity finance and transaction advisory experience</span></li>
           </ul>
         </div>
-        <a class="scroll-cue" href="#gap" aria-label="Scroll down"><span></span></a>
+        <a class="scroll-cue" href="#services" aria-label="Scroll to services"><span></span></a>
         <div class="hero-art">
           <picture><source srcset="assets/compass.webp" type="image/webp"><img src="assets/compass.png" alt="AK Advisors compass emblem" width="512" height="932" fetchpriority="high"></picture>
         </div>
-      </div>
-    </section>
-
-    <!-- ============ THE GAP ============ -->
-    <section class="section section-dark gap" id="gap" aria-labelledby="gap-title">
-      <div class="wrap">
-        <header class="section-head">
-          <p class="eyebrow">The gap</p>
-          <h2 id="gap-title">A ₹5 to ₹500 crore loan is nobody’s priority except the promoter’s</h2>
-        </header>
-        <ol class="service-list">
-          <li class="service">
-            <span class="service-num" aria-hidden="true">01</span>
-            <h3>Too big for one branch</h3>
-            <p>A single relationship manager can rarely sanction a loan of this size alone. The file goes up the chain, and the promoter waits.</p>
-          </li>
-          <li class="service">
-            <span class="service-num" aria-hidden="true">02</span>
-            <h3>Too small for the big arrangers</h3>
-            <p>Investment banks and large syndication desks chase ₹500 crore and above. Below that, the work does not fit their model.</p>
-          </li>
-          <li class="service">
-            <span class="service-num" aria-hidden="true">03</span>
-            <h3>Under-prepared proposals</h3>
-            <p>Thin CMA data, projections that jump, one lender at a time. The result is slow sanctions, smaller amounts and weaker terms.</p>
-          </li>
-        </ol>
       </div>
     </section>
 
@@ -235,40 +228,31 @@
     <section class="section section-dark" id="services" aria-labelledby="services-title">
       <div class="wrap">
         <header class="section-head">
-          <p class="eyebrow">What we do</p>
           <h2 id="services-title">One job: get the right loan done</h2>
           <p class="section-intro">Domestic bank and NBFC debt for Indian entities, from ₹5 crore upwards. Each mandate starts with your business and its cash flows, not with a product.</p>
         </header>
 
-        <ol class="svc-table">
+        <ul class="svc-table">
           <li class="svc-row">
-            <span class="service-num" aria-hidden="true">01</span>
             <h3>Term loans and capex funding</h3>
-            <p><span class="svc-label">What we handle</span>Detailed project report (DPR), projections (CMA data), lender shortlist, parallel placement, negotiation and documentation.</p>
+            <p>Detailed project report (DPR), projections (CMA data), lender shortlist, parallel placement, negotiation and documentation.</p>
           </li>
           <li class="svc-row">
-            <span class="service-num" aria-hidden="true">02</span>
             <h3>Working capital limits</h3>
-            <p><span class="svc-label">What we handle</span>Assessment of limits, CMA data, consortium or multiple banking arrangements, and annual renewals.</p>
+            <p>Assessment of limits, CMA data, consortium or multiple banking arrangements, and annual renewals.</p>
           </li>
           <li class="svc-row">
-            <span class="service-num" aria-hidden="true">03</span>
             <h3>Refinance and rate reset</h3>
-            <p><span class="svc-label">What we handle</span>Benchmark review, takeover by a better-priced lender, and prepayment negotiation.</p>
+            <p>Benchmark review, takeover by a better-priced lender, and prepayment negotiation.</p>
           </li>
           <li class="svc-row">
-            <span class="service-num" aria-hidden="true">04</span>
             <h3>NBFC and structured debt</h3>
-            <p><span class="svc-label">What we handle</span>Promoter funding, loan against property, lease rental discounting and mezzanine finance.</p>
+            <p>Promoter funding, loan against property, lease rental discounting and mezzanine finance.</p>
           </li>
-          <li class="svc-row">
-            <span class="service-num" aria-hidden="true">05</span>
-            <h3>Debt resolution</h3>
-            <p><span class="svc-label">What we handle</span>Restructuring or one-time settlement with existing lenders.</p>
-          </li>
-        </ol>
+          </ul>
+        <details class="home-disclosure"><summary>Debt resolution</summary><p>Restructuring or one-time settlement with existing lenders.</p></details>
 
-        <a class="cfo-teaser" href="fractional-cfo.html">
+        <div class="advisory-pair"><a class="cfo-teaser" href="fractional-cfo.html">
           <span class="hub-kicker">Also from AK Advisors</span>
           <span class="cfo-teaser-title">Fractional CFO</span>
           <span class="cfo-teaser-text">Part-time CFO support on a retainer or fixed-fee project: reporting, budgets, cash, controls, models and capital raising.</span>
@@ -279,7 +263,7 @@
           <span class="cfo-teaser-title">India entry and GCC set-up</span>
           <span class="cfo-teaser-text">For overseas companies opening a GCC, subsidiary or office in India, and for new ventures: structure, cost model, incorporation, FDI and RBI compliance, and approvals.</span>
           <span class="hub-go" aria-hidden="true">→</span>
-        </a>
+        </a></div>
 
         <!-- ============ 2b. OTHER SERVICES (from the earlier KA Associates profile) ============ -->
         <details class="other-services" id="other-services">
@@ -342,7 +326,6 @@
     <section class="section section-tint" id="approach" aria-labelledby="approach-title">
       <div class="wrap">
         <header class="section-head">
-          <p class="eyebrow">How a mandate runs</p>
           <h2 id="approach-title">Seven steps, about 24 weeks, one point of contact</h2>
           <p class="section-intro">A typical timeline from first meeting to disbursement. Timelines vary from lender to lender.</p>
         </header>
@@ -417,14 +400,10 @@
           </li>
         </ol>
 
-        <div class="file-block">
-          <div class="file-head">
-            <p class="eyebrow">What every file includes</p>
-            <h3>The six things a credit analyst would otherwise chase</h3>
-          </div>
+        <details class="file-block home-disclosure"><summary>What your lender pack includes</summary>
           <ul class="file-grid"><li class="file-item"><h4>Information memorandum</h4><p>Business, promoters, group structure, purpose of the loan, and sources and uses.</p></li><li class="file-item"><h4>CMA data and projections</h4><p>Five years in the lender’s format, with DSCR, interest cover and sensitivity cases.</p></li><li class="file-item"><h4>Security plan</h4><p>Primary and collateral security, title status, existing charges and proposed cover.</p></li><li class="file-item"><h4>Existing debt schedule</h4><p>Every facility, lender, rate, benchmark, reset date, credit rating and repayment profile.</p></li><li class="file-item"><h4>KYC and compliance pack</h4><p>Entity documents, promoter KYC, GST and tax filings, and statutory dues.</p></li><li class="file-item"><h4>Our own credit note</h4><p>Two pages: why we think it is fundable, the risks we see and how we would mitigate them.</p></li></ul>
           <p class="tool-note">Built on audited financials or information as represented by management. We do not audit or verify it.</p>
-        </div>
+        </details>
 
         <div class="notice">
           <p><strong>Lenders decide.</strong> Each bank or NBFC makes its own decisions on approval, terms and timing. We work on a best-efforts mandate and do not guarantee approval, pricing or timelines.</p>
@@ -433,48 +412,12 @@
     </section>
 
     <!-- ============ FEES + WORKING WITH US ============ -->
-    <section class="section" id="fees" aria-labelledby="fees-title">
-      <div class="wrap">
-        <div class="fees">
-          <header class="section-head">
-            <p class="eyebrow">How we are paid</p>
-            <h2 id="fees-title">A fee paid in three tranches</h2>
-            <p class="section-intro">Our fee depends on the industry and sector, the creditworthiness of the promoter and the company, and the complexity of the transaction. It is a mutually agreed percentage of the total debt to be raised.</p>
-          </header>
-          <div class="fee-bar" role="img" aria-label="25 per cent on signing the mandate, non-refundable; 50 per cent on sanction; 25 per cent within 90 days of sanction.">
-            <div class="fee-seg" style="flex:25"><b>25%</b><span>On signing the mandate</span><small>Non-refundable</small></div>
-            <div class="fee-seg" style="flex:50"><b>50%</b><span>On sanction</span></div>
-            <div class="fee-seg" style="flex:25"><b>25%</b><span>Within 90 days of sanction</span></div>
-          </div>
-          <ul class="fee-notes">
-            <li>The first tranche pays for work you keep: diagnostic, CMA data, projections, financial model, credit note and information pack</li>
-            <li>Best-efforts mandate. Sanction is the lender’s decision</li>
-            <li>Paid by the borrower only</li>
-            <li>Terms set out in the engagement letter</li>
-            <li>GST added to invoices as applicable</li>
-          </ul>
-        </div>
 
-        <div class="sides">
-          <header class="section-head">
-            <p class="eyebrow">Working with us</p>
-            <h2>What each side gets from AK Advisors</h2>
-          </header>
-          <div class="grid-2">
-            <article class="card side-card"><p class="hub-kicker">Companies</p><h3>Promoters and CFOs</h3><p>A bank-grade file, lenders approached in parallel, every offer compared on one page, and one team chasing it to disbursement.</p></article>
-            <article class="card side-card"><p class="hub-kicker">Lenders</p><h3>Banks and NBFCs</h3><p>Pre-assessed files in your CMA format with our credit note, quick answers to queries, and full disclosure of who else has the file.</p></article>
-          </div>
-          <p class="rule-line">One rule runs through it all: we are paid by the borrower alone, so our advice and our introductions stay clean.</p>
-        </div>
-        <div class="inline-cta"><p>See what your business can raise.</p><a href="#contact" data-book>Get your free fundability view →</a></div>
-      </div>
-    </section>
 
     <!-- ============ 5. PARTNERS (bios from the December 2026 deck) ============ -->
     <section class="section section-tint" id="partners" aria-labelledby="partners-title">
       <div class="wrap">
         <header class="section-head">
-          <p class="eyebrow">Why AK Advisors</p>
           <h2 id="partners-title">We know how a lender reads a file, and we build it that way</h2>
         </header>
 
@@ -491,7 +434,7 @@
             <h3>Anurag Kumar</h3>
             <p class="partner-role">Advisory board</p>
             <p class="partner-links" data-linkedin="anurag" hidden><a href="#" target="_blank" rel="noopener">LinkedIn profile ↗</a></p>
-            <p>Over 40 years in finance. For 27 years he was Chief Financial Officer of an India-focused private equity fund adviser, leading diligence, investment structuring, documentation and closing on 30 investments, and overseeing exits through IPOs, buybacks, secondary and strategic sales. He has led investment restructurings and turnarounds, including restructuring the management, debt facilities and operations of an industrial park into a profitable business. Earlier, he ran operations, finance and compliance at an NBFC. B.Com, LLB and Associate Member of the Institute of Cost and Management Accountants of India.</p>
+            <p>Former private equity CFO with experience in investment structuring, exits and turnarounds. He serves on the AK Advisors advisory board.</p><a href="#track-title">More about Anurag’s experience</a>
           </article>
         </div>
 
@@ -546,7 +489,41 @@
           </ol>
           <p class="principles-foot">Independent arranger only: we do not lend, handle client funds or deal in securities. Lenders make their own credit decisions.</p>
         </div>
-        <div class="inline-cta"><p>Talk to us directly.</p><a href="#contact" data-book>Request a confidential callback →</a></div>
+      </div>
+    </section>
+
+    <section class="section" id="fees" aria-labelledby="fees-title">
+      <div class="wrap">
+        <div class="fees">
+          <header class="section-head">
+            <p class="eyebrow">How we are paid</p>
+            <h2 id="fees-title">A fee paid in three tranches</h2>
+            <p class="section-intro">Our fee depends on the industry and sector, the creditworthiness of the promoter and the company, and the complexity of the transaction. It is a mutually agreed percentage of the total debt to be raised.</p>
+          </header>
+          <div class="fee-bar" role="img" aria-label="25 per cent on signing the mandate, non-refundable; 50 per cent on sanction; 25 per cent within 90 days of sanction.">
+            <div class="fee-seg" style="flex:25"><b>25%</b><span>On signing the mandate</span><small>Non-refundable</small></div>
+            <div class="fee-seg" style="flex:50"><b>50%</b><span>On sanction</span></div>
+            <div class="fee-seg" style="flex:25"><b>25%</b><span>Within 90 days of sanction</span></div>
+          </div>
+          <ul class="fee-notes">
+            <li>The first tranche pays for work you keep: diagnostic, CMA data, projections, financial model, credit note and information pack</li>
+            <li>Best-efforts mandate. Sanction is the lender’s decision</li>
+            <li>Paid by the borrower only</li>
+            <li>Terms set out in the engagement letter</li>
+            <li>GST added to invoices as applicable</li>
+          </ul>
+        </div>
+
+        <div class="sides">
+          <header class="section-head">
+            <h2>What each side gets from AK Advisors</h2>
+          </header>
+          <div class="grid-2">
+            <article class="card side-card"><p class="hub-kicker">Companies</p><h3>Promoters and CFOs</h3><p>A bank-grade file, lenders approached in parallel, every offer compared on one page, and one team chasing it to disbursement.</p></article>
+            <article class="card side-card"><p class="hub-kicker">Lenders</p><h3>Banks and NBFCs</h3><p>Pre-assessed files in your CMA format with our credit note, quick answers to queries, and full disclosure of who else has the file.</p></article>
+          </div>
+          <p class="rule-line">One rule runs through it all: we are paid by the borrower alone, so our advice and our introductions stay clean.</p>
+        </div>
       </div>
     </section>
 
@@ -554,18 +531,10 @@
     <section class="section" id="insights" aria-labelledby="insights-title">
       <div class="wrap">
         <header class="section-head">
-          <p class="eyebrow">For borrowers</p>
           <h2 id="insights-title">Rates, tools and resources</h2>
           <p class="section-intro">Benchmarks lenders price against, calculators to test a financing case, and the documents a lender will ask for.</p>
         </header>
 
-        <div class="snapshot" aria-label="Market snapshot">
-          <div class="snap"><span class="snap-label">RBI repo rate</span><span class="snap-value" data-snap="repo">5.50%</span><span class="snap-meta" data-snap="repoDate">from 7 Oct 2026</span></div>
-          <div class="snap"><span class="snap-label">SBI 1-year MCLR</span><span class="snap-value" data-snap="mclr1y">8.85%</span><span class="snap-meta">from 15 Oct 2026</span></div>
-          <div class="snap"><span class="snap-label">SBI EBLR</span><span class="snap-value snap-value-sm" data-snap="eblr">8.15% + CRP + BSP</span><span class="snap-meta">from 15 Oct 2026</span></div>
-          <div class="snap"><span class="snap-label">Next RBI policy</span><span class="snap-value snap-value-sm" data-snap="mpc">2–4 Dec 2026</span><span class="snap-meta">Monetary Policy Committee</span></div>
-        </div>
-        <p class="snap-asof">Last reviewed <span data-snap="asof">23 November 2026</span>. Sources: <a href="markets.html#policy">RBI, SBI</a>.</p>
         <p class="stale-note" role="note">These figures were last reviewed <span data-stale-age></span> days ago and may be out of date. Check the linked sources for current rates.</p>
 
         <div class="qcheck" id="quick-check" aria-labelledby="qc-title">
@@ -626,7 +595,6 @@
     <section class="section section-tint" id="faq" aria-labelledby="faq-title">
       <div class="wrap faq-wrap">
         <header class="section-head">
-          <p class="eyebrow">Questions</p>
           <h2 id="faq-title">Before you book</h2>
           <p class="section-intro">Straight answers to what borrowers usually ask first.</p>
         </header>
@@ -679,7 +647,6 @@
     <section class="section contact" id="contact" aria-labelledby="contact-title">
       <div class="wrap contact-inner">
         <div class="contact-copy">
-          <p class="eyebrow">Next step</p>
           <h2 id="contact-title">Within a week, a one-page view of what is fundable</h2>
           <p>Request a confidential callback. We sign an NDA, then send you a secure link for your last three years of financials and, within a week of receiving them, share a one-page view: fundable amount and key ratios, likely pricing range, suitable lenders and what would strengthen the file. No charge.</p>
           <figure class="onepage" aria-labelledby="op-cap">
@@ -776,6 +743,76 @@
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
   <script src="motion.js" defer></script>
   <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
-  <script type="module" src="hero3d.js"></script>
+  <script>
+    window.addEventListener("load", function () {
+      if (!matchMedia("(min-width: 821px) and (prefers-reduced-motion: no-preference)").matches) return;
+      function loadCompass() { import("./hero3d.js").catch(function () {}); }
+      if ("requestIdleCallback" in window) requestIdleCallback(loadCompass, {timeout: 2500});
+      else setTimeout(loadCompass, 750);
+    }, {once: true});
+  </script>
+  <script>
+    (function () {
+      var gantt = document.querySelector(".gantt");
+      if (!gantt || !("IntersectionObserver" in window) || !matchMedia("(prefers-reduced-motion: no-preference)").matches) return;
+      if (gantt.getBoundingClientRect().top < innerHeight) return;
+      gantt.classList.add("animate-bars");
+      var observer = new IntersectionObserver(function (entries) {
+        if (!entries[0].isIntersecting) return;
+        gantt.classList.add("bars-visible");
+        observer.disconnect();
+      }, {threshold: 0.15});
+      observer.observe(gantt);
+    }());
+  </script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      var form = document.querySelector("#enquiry-mount form.enquiry");
+      if (!form) return;
+      var step = form.querySelector('[data-step="form"]');
+      var first = ["name", "mobile", "amount"].map(function (name) {
+        return form.elements.namedItem(name);
+      });
+      var next = document.createElement("button");
+      next.type = "button";
+      next.className = "btn btn-block";
+      next.textContent = "Continue";
+      var details = document.createElement("div");
+      details.hidden = true;
+      var firstFields = first.map(function (input) { return input.closest(".field"); });
+      step.insertBefore(details, firstFields[0].parentNode);
+      var extra = ["company", "email", "loan_type", "timing"].map(function (name) {
+        return form.elements.namedItem(name).closest(".field");
+      });
+      firstFields.forEach(function (field) { step.insertBefore(field, details); });
+      step.insertBefore(next, details);
+      extra.forEach(function (field) { details.appendChild(field); });
+      var submit = step.querySelector('button[type="submit"]');
+      [step.querySelector(".more-details"), step.querySelector(".field-check"), step.querySelector(".form-hint"), submit, step.querySelector(".form-status")].forEach(function (node) {
+        if (node) details.appendChild(node);
+      });
+      function advance() {
+        var phone = first[1];
+        var amount = first[2];
+        var digits = phone.value.replace(/\D/g, "").replace(/^(91|0)(?=\d{10}$)/, "");
+        phone.setCustomValidity(!phone.value || /^[6-9]\d{9}$/.test(digits) ? "" : "Enter a valid 10-digit Indian mobile number.");
+        amount.setCustomValidity(!amount.value || Number(amount.value) > 0 ? "" : "Enter an amount greater than zero.");
+        if (!first.every(function (field) { return field.reportValidity(); })) return;
+        details.hidden = false;
+        next.hidden = true;
+        form.elements.namedItem("loan_type").focus();
+      }
+      next.addEventListener("click", advance);
+      form.addEventListener("submit", function (event) {
+        if (!details.hidden) return;
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        advance();
+      }, true);
+      first.slice(1).forEach(function (field) {
+        field.addEventListener("input", function () { field.setCustomValidity(""); });
+      });
+    });
+  </script>
 </body>
 </html>
