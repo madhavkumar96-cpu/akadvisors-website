@@ -48,7 +48,8 @@
     return out;
   }
   var state = { tenor: 4, years: 0 };
-  var lastIso = hist[hist.length - 1][0];
+  var lastIso = hist[hist.length - 1][0], lastRepo = repo[repo.length - 1][0];
+  if (lastRepo > lastIso) lastIso = lastRepo; // run the chart to the latest change in either series
   var allMonths = monthly("2016-04-01", lastIso);
 
   function render() {
@@ -192,7 +193,7 @@
   $("world-savings-source").innerHTML = src(sv.source) + ". Small year labels show the data year.";
 
   /* ---------- News ---------- */
-  var news = D.news.slice().sort(function (a, b) { return a.date < b.date ? 1 : -1; });
+  var news = D.news.slice().sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; });
   var tags = ["All"].concat(news.map(function (n) { return n.tag; }).filter(function (t, i, a) { return a.indexOf(t) === i; }));
   var nf = $("news-filter");
   nf.innerHTML = tags.map(function (t, i) { return '<button type="button" aria-pressed="' + (i === 0) + '" data-tag="' + esc(t) + '">' + esc(t) + "</button>"; }).join("");

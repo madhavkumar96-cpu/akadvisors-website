@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=ux1203">
+  <link rel="stylesheet" href="styles.css?v=rt1206">
   <style>
     @media (max-width: 820px) {
       .table-scroll.can-scroll tr > :first-child { position: sticky; left: 0; background: var(--grey, #f6f7f9); box-shadow: 1px 0 var(--line, #d6dde4); }
@@ -61,7 +61,7 @@
         <p class="crumbs"><a href="index.html">Home</a> / Rates &amp; News</p>
         <h1 id="page-title">Rates, benchmarks and debt news</h1>
         <p class="lede">The benchmarks Indian lenders price loans against, how they have moved since 2016, and recent news that affects borrowers.</p>
-        <p class="asof-line">Last reviewed <strong data-asof>23 November 2026</strong>. Each figure shows its effective date and links to its source.</p>
+        <p class="asof-line">Last reviewed <strong data-asof>6 December 2026</strong>. Each figure shows its effective date and links to its source.</p>
         <p class="stale-note" role="note">These figures were last reviewed <span data-stale-age></span> days ago and may be out of date. Check the linked sources for current rates.</p>
         <ul class="subnav">
           <li><a href="#policy">Policy and lending rates</a></li>
@@ -80,7 +80,7 @@
         <header class="section-head">
           <p class="eyebrow">Policy and lending rates</p>
           <h2 id="policy-title">Where rates stand today</h2>
-          <p class="section-intro" id="policy-intro">The RBI raised the repo rate by 25 bps on 7 October 2026 and moved its stance to calibrated tightening. Banks have since been raising lending benchmarks.</p>
+          <p class="section-intro" id="policy-intro">The RBI raised the repo rate by 50 bps to 6.00% on 4 December 2026, after a 25 bps rise in October, and kept its stance at calibrated tightening. Several public sector banks raised repo-linked lending rates by 50 bps from 5 December. SBI had not published a revised EBLR or MCLR as of 6 December.</p>
         </header>
 
         <div class="rate-tiles" id="rbi-tiles"></div>
@@ -123,6 +123,18 @@
             <p>Check your benchmark and reset dates. After a policy rate rise, a borrower on a 1-year MCLR reset may not see the change for months, while a repo-linked loan moves sooner.</p>
           </div>
         </div>
+
+        <article class="card rate-brief" style="margin-top:24px" aria-labelledby="brief-title">
+          <p class="eyebrow">Borrower note, 6 December 2026</p>
+          <h3 id="brief-title">What the December rate rise means for business borrowers</h3>
+          <ul>
+            <li><strong>Repo-linked loans:</strong> the repo rate is now 75 bps above where it stood in early October. On a ₹10 crore repo-linked loan, each 50 bps adds about ₹5 lakh a year in interest once the loan resets.</li>
+            <li><strong>MCLR loans:</strong> nothing changes until your bank revises its MCLR and your reset date arrives. Check the reset date in your sanction letter; a 12-month reset can delay the change by a year.</li>
+            <li><strong>Bonds:</strong> long-dated yields have risen and state bond spreads have widened, so new fixed-rate debt is more expensive than a month ago. Foreign investors now have a simpler route into corporate bonds.</li>
+            <li><strong>What comes next:</strong> the RBI said the size and length of the tightening cycle are not yet known. The next policy is on 3–5 February 2027. If you plan to borrow in the next two quarters, check how the spread is fixed and when the first reset falls.</li>
+          </ul>
+          <p class="source-line">Sources: <a href="https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64116" rel="noopener">RBI Monetary Policy Statement, 4 Dec 2026</a>; <a href="https://www.siasat.com/many-banks-raise-lending-rates-after-rbis-50-bps-hike-3593615/" rel="noopener">PTI</a>; <a href="https://www.airnews.in/articles/a9ff64d87f-rbi-rate-hike-pushes-india-long-bond-yields-to-7-82-spreads-widen?feed=stocks" rel="noopener">AIR News</a>. Illustration only, not a quote.</p>
+        </article>
       </div>
     </section>
 
@@ -275,10 +287,10 @@
     </div>
   </footer>
 
-  <script src="data/market-data.js" defer></script>
+  <script src="data/market-data.js?v=rt1206" defer></script>
   <script src="data/deals.js" defer></script>
   <script src="site.js" defer></script>
-  <script src="markets.js" defer></script>
+  <script src="markets.js?v=rt1206" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>

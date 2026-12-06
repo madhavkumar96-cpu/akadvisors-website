@@ -1409,3 +1409,9 @@ body { font-variant-numeric: lining-nums; }
   .mandate-dl dt { font-size: 12px; }
   .tool-note, .mandates-note, .principles-foot, .qc-disclaimer, .snap-meta { font-size: 14px; }
 }
+
+/* Borrower note on markets page, 6 Dec */
+.rate-brief h3 { margin-bottom: 14px; }
+.rate-brief ul { margin: 0 0 16px; padding-left: 18px; color: var(--muted); font-size: 16px; line-height: 1.6; max-width: 70ch; }
+.rate-brief li + li { margin-top: 10px; }
+.rate-brief li strong { color: var(--charcoal); font-weight: 600; }

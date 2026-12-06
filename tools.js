@@ -164,7 +164,7 @@
 
   /* ---------- Benchmark and spread ---------- */
   function benchmarks() {
-    var D = window.AK_DATA, b = { mclr: 8.85, eblr: 8.15, repo: 5.50, asOf: "" };
+    var D = window.AK_DATA, b = { mclr: 8.85, eblr: 8.15, repo: 6.00, asOf: "" };
     try {
       D.sbi.current.tenors.forEach(function (t) { if (t[0] === "1 year") b.mclr = t[1]; });
       b.eblr = parseFloat(D.sbi.eblr.value) || b.eblr;
