@@ -3,24 +3,24 @@
   ------------------------------------------------------------------
   This is the only file to edit when rates or news change.
   Every figure has a date and a source. Update `asOf` whenever you edit.
-  Sources were checked on 23 Nov 2026. Re-check official pages before each update.
+  Sources were checked on 6 Dec 2026. Re-check official pages before each update.
 */
 window.AK_DATA = {
-  asOf: "23 November 2026",
-  asOfISO: "2026-11-23",      // date the figures were last checked against sources (YYYY-MM-DD)
+  asOf: "6 December 2026",
+  asOfISO: "2026-12-06",      // date the figures were last checked against sources (YYYY-MM-DD)
   reviewEveryDays: 14,        // after this many days the site shows an "may be out of date" note
 
   /* ---------- RBI policy rates (rbi.org.in "Current Rates") ---------- */
   rbi: {
-    effective: "7 October 2026",
+    effective: "4 December 2026",
     source: { label: "Reserve Bank of India", url: "https://www.rbi.org.in/" },
     stance: "Calibrated tightening",
-    nextMpc: "2–4 December 2026",
+    nextMpc: "3–5 February 2027",
     rates: [
-      { name: "Policy repo rate", value: 5.50, note: "Raised 25 bps on 7 Oct 2026" },
-      { name: "Standing deposit facility", value: 5.25 },
-      { name: "Marginal standing facility", value: 5.75 },
-      { name: "Bank rate", value: 5.75 },
+      { name: "Policy repo rate", value: 6.00, note: "Raised 50 bps on 4 Dec 2026" },
+      { name: "Standing deposit facility", value: 5.75 },
+      { name: "Marginal standing facility", value: 6.25 },
+      { name: "Bank rate", value: 6.25 },
       { name: "Cash reserve ratio", value: 3.00 },
       { name: "Statutory liquidity ratio", value: 18.00 }
     ],
@@ -40,17 +40,18 @@ window.AK_DATA = {
     ["2019-06-06", 5.75], ["2019-08-07", 5.40], ["2019-10-04", 5.15], ["2020-03-27", 4.40],
     ["2020-05-22", 4.00], ["2022-05-04", 4.40], ["2022-06-08", 4.90], ["2022-08-05", 5.40],
     ["2022-09-30", 5.90], ["2022-12-07", 6.25], ["2023-02-08", 6.50], ["2025-02-07", 6.25],
-    ["2025-04-09", 6.00], ["2025-06-06", 5.50], ["2025-12-05", 5.25], ["2026-10-07", 5.50]
+    ["2025-04-09", 6.00], ["2025-06-06", 5.50], ["2025-12-05", 5.25], ["2026-10-07", 5.50],
+    ["2026-12-04", 6.00]
   ],
 
   /* ---------- SBI MCLR (sbi.bank.in, MCLR + MCLR historical data) ---------- */
   sbi: {
     source: { label: "State Bank of India: MCLR", url: "https://sbi.bank.in/web/interest-rates/interest-rates/mclr" },
     historySource: { label: "SBI MCLR historical data", url: "https://sbi.bank.in/web/interest-rates/interest-rates/mclr-historical-data" },
-    eblr: { value: "8.15% + CRP + BSP", effective: "15 October 2026", previous: "7.90% + CRP + BSP",
+    eblr: { value: "8.15% + CRP + BSP", effective: "15 October 2026 (no revision published as of 6 December 2026)", previous: "7.90% + CRP + BSP",
             source: { label: "SBI: EBLR/RLLR", url: "https://sbi.bank.in/web/interest-rates/external-benchmark-based-lending-rate" } },
     rllr: { value: "7.75% + CRP", effective: "15 October 2026" },
-    current: { effective: "15 November 2026 (unchanged from 15 October 2026)",
+    current: { effective: "15 November 2026 (unchanged from 15 October 2026; no revision published as of 6 December 2026)",
       tenors: [["Overnight", 7.85], ["1 month", 7.85], ["3 months", 8.40], ["6 months", 8.75],
                ["1 year", 8.85], ["2 years", 8.90], ["3 years", 8.95]] },
     /* columns: date, ON, 1M, 3M, 6M, 1Y, 2Y, 3Y. Chronological order */
@@ -87,10 +88,10 @@ window.AK_DATA = {
   /* ---------- India vs world ---------- */
   global: {
     policyRates: {
-      asOf: "mid-November 2026",
-      source: { label: "KPMG central bank scanner, Nov 2026; US Federal Reserve H.15", url: "https://kpmg.com/us/en/articles/2026/november-2026-central-bank-scanner.html" },
+      asOf: "India as of 4 December 2026, others mid-November 2026",
+      source: { label: "Reserve Bank of India, 4 Dec 2026; KPMG central bank scanner, Nov 2026; US Federal Reserve H.15", url: "https://kpmg.com/us/en/articles/2026/november-2026-central-bank-scanner.html" },
       rows: [
-        { country: "India", bank: "RBI repo rate", value: 5.50, highlight: true },
+        { country: "India", bank: "RBI repo rate", value: 6.00, highlight: true },
         { country: "United Kingdom", bank: "Bank Rate", value: 4.00 },
         { country: "United States", bank: "Fed funds target (upper bound, 3.75–4.00%)", value: 4.00 },
         { country: "Euro area", bank: "ECB policy rate", value: 2.65 },
@@ -119,6 +120,26 @@ window.AK_DATA = {
 
   /* ---------- News: newest first. Keep each summary factual and short ---------- */
   news: [
+    { date: "2026-12-04", tag: "Policy",
+      title: "RBI raises repo rate by 50 bps to 6.00%, its second rise in two meetings",
+      summary: "The MPC voted 5–1 for the increase (one member preferred 25 bps) and kept its calibrated tightening stance. SDF is now 5.75%; MSF and Bank Rate 6.25%. The RBI projects 2026-27 CPI inflation at 5.3% and GDP growth at 7.5%. The next meeting is on 3–5 February 2027.",
+      source: "Reserve Bank of India", url: "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64116" },
+    { date: "2026-12-04", tag: "Bank rates",
+      title: "Public sector banks raise repo-linked lending rates by 50 bps",
+      summary: "From 5 December: Bank of Baroda to 8.65%, Indian Bank to 8.70%, Indian Overseas Bank to 8.85%; Bank of India to 8.85% with immediate effect. SBI had not published a revised EBLR as of 6 December.",
+      source: "Press Trust of India, via Siasat", url: "https://www.siasat.com/many-banks-raise-lending-rates-after-rbis-50-bps-hike-3593615/" },
+    { date: "2026-12-04", tag: "Credit markets",
+      title: "RBI opens a single route for foreign investment in corporate bonds",
+      summary: "A Single Access Route replaces the General Route and the Voluntary Retention Route for fresh FPI investment in corporate debt, with no investment ceiling, issue-wise limit or minimum residual maturity. Banks will also be allowed to issue general-purpose bonds; draft directions will follow.",
+      source: "Reserve Bank of India", url: "https://rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64118" },
+    { date: "2026-12-04", tag: "Credit markets",
+      title: "Long-dated bond yields rise after the hike, state bond spreads widen",
+      summary: "The 15-year government bond yield was 7.50% and the 40-year 7.82%, up 20–25 bps over the month. State bond spreads widened to 75–85 bps from about 65 bps. Market participants quoted expect the repo rate to peak around 6.25%.",
+      source: "AIR News", url: "https://www.airnews.in/articles/a9ff64d87f-rbi-rate-hike-pushes-india-long-bond-yields-to-7-82-spreads-widen?feed=stocks" },
+    { date: "2026-12-03", tag: "Bank rates",
+      title: "Indian Bank lifts one-month MCLR ahead of the policy",
+      summary: "The one-month MCLR rises to 8.35% from 8.30%. Overnight (8.00%), three-month (8.60%), six-month (8.85%) and one-year (8.95%) MCLRs are unchanged.",
+      source: "Equitybulls", url: "https://www.equitybulls.com/news/379966/indian-bank-revises-mclr-tblr-effective-december-3" },
     { date: "2026-11-23", tag: "Credit markets",
       title: "Companies tap bond market ahead of a possible further rate rise",
       summary: "Corporates raised close to ₹90,000 crore through bond private placements in November, as AAA yields eased 20–30 bps during the month.",
