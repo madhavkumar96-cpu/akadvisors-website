@@ -48,7 +48,7 @@
       result("Total interest", cr(totInt)) +
       result("Total repayment", cr(totInt + P)) + "</div>" +
       '<p class="result-label">Principal vs interest</p><div class="stack-bar" aria-hidden="true"><span style="width:' + (100 - intPct) + '%"></span><span style="width:' + intPct + '%"></span></div>' +
-      '<p class="tool-note" style="margin-top:0">Principal ' + (100 - intPct).toFixed(0) + "% · Interest " + intPct.toFixed(0) + "% of total repayment.</p>" +
+      '<p class="tool-note" style="margin-top:0">Principal ' + (100 - intPct).toFixed(0) + "%, interest " + intPct.toFixed(0) + "% of total repayment.</p>" +
       '<div class="table-scroll" tabindex="0" role="region" aria-label="Year-by-year repayment schedule"><table><caption class="visually-hidden">Repayment schedule by year</caption>' +
       '<thead><tr><th scope="col">Year</th><th scope="col" class="num">Opening</th><th scope="col" class="num">Interest</th><th scope="col" class="num">Principal</th><th scope="col" class="num">Closing</th></tr></thead><tbody>' +
       rows.map(function (rw, i) { return "<tr><td>" + (i + 1) + '</td><td class="num">' + cr(rw.open) + '</td><td class="num">' + cr(rw.int) + '</td><td class="num">' + cr(rw.prin) + '</td><td class="num">' + cr(rw.close) + "</td></tr>"; }).join("") +
@@ -93,7 +93,7 @@
     var npv = pvAnnuity(c / 1200, nm, save) - costs;
     var html = '<div class="results-grid">' +
       result("Break-even", isFinite(be) ? Math.ceil(be) + " months" : "Not reached", isFinite(be) ? "of " + nm + " months remaining" : "", true) +
-      result("Monthly saving", cr(save), "EMI " + cr(oldE) + " → " + cr(newE)) +
+      result("Monthly saving", cr(save), "EMI falls from " + cr(oldE) + " to " + cr(newE)) +
       result("Switching costs", cr(costs), "foreclosure, fees and other costs") +
       result("Net saving over tenor", cr(totSave - costs), "undiscounted") +
       result("Net present value", cr(npv), "savings discounted at the current rate") + "</div>";

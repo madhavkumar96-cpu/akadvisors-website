@@ -2,7 +2,8 @@
 <html lang="en-IN" class="no-js">
 <head>
   <meta charset="utf-8">
-  <script>document.documentElement.classList.remove("no-js");if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("motion-pending");setTimeout(function(){document.documentElement.classList.remove("motion-pending")},2500);}</script>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-XwWdy3h8RLzX10dUs9n/fCAkQc+XFysyIb7c80Ymdkw=' https://gc.zgo.at; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; connect-src 'self' https://api.web3forms.com https://*.goatcounter.com; form-action 'self' https://api.web3forms.com; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+  <script>document.documentElement.classList.remove("no-js");</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Business loan calculators: EMI, borrowing capacity, refinancing, rate spread, DSCR stress test | AK Advisors</title>
   <meta name="description" content="Free calculators for Indian businesses: term loan EMI and repayment schedule, borrowing capacity from cash flows, refinancing break-even, DSCR stress test and working capital assessment.">
@@ -23,7 +24,7 @@
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="preload" href="assets/cormorant-garamond-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=f1214">
+  <link rel="stylesheet" href="styles.css?v=s1214">
 </head>
 <body class="dark-top">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -49,7 +50,7 @@
   </header>
 
   <main id="main" tabindex="-1">
-    <div class="print-only print-head" aria-hidden="true"><strong>AK Advisors and Consultants</strong> · <span id="print-tool"></span> · <span id="print-date"></span><br>Indicative estimate based on the inputs shown. Not an offer of credit or financial advice. Lenders apply their own assessment.</div>
+    <div class="print-only print-head" aria-hidden="true"><strong>AK Advisors and Consultants</strong>, <span id="print-tool"></span>, <span id="print-date"></span><br>Indicative estimate based on the inputs shown. Not an offer of credit or financial advice. Lenders apply their own assessment.</div>
     <section class="page-hero" aria-labelledby="page-title">
       <div class="wrap">
         <p class="crumbs"><a href="index.html">Home</a> / Tools</p>
@@ -76,7 +77,7 @@
             <h2>EMI and repayment schedule</h2>
             <p>Instalments, total interest and a year-by-year schedule for a term loan, including a moratorium and the choice between equated instalments and equal principal repayments.</p>
           </div>
-          <form class="tool-inputs" data-calc="emi" onsubmit="return false">
+          <form class="tool-inputs" data-calc="emi" data-no-submit>
             <div class="field"><label for="emi-p">Loan amount (₹ crore)</label><input id="emi-p" name="p" type="number" min="0" step="0.01" value="49" inputmode="decimal"></div>
             <div class="field"><label for="emi-r">Interest rate (% a year)</label><input id="emi-r" name="r" type="number" min="0" max="40" step="0.05" value="9.25" inputmode="decimal"></div>
             <div class="field"><label for="emi-n">Tenor including moratorium (years)</label><input id="emi-n" name="n" type="number" min="1" max="30" step="1" value="7"></div>
@@ -97,7 +98,7 @@
             <h2>Borrowing capacity</h2>
             <p>How much new debt your cash flows can support. Lenders size loans on two tests: cash flow cover (DSCR) and leverage (debt to EBITDA). The lower result is the binding constraint.</p>
           </div>
-          <form class="tool-inputs" data-calc="cap" onsubmit="return false">
+          <form class="tool-inputs" data-calc="cap" data-no-submit>
             <div class="field"><label for="cap-e">Annual EBITDA (₹ crore)</label><input id="cap-e" name="e" type="number" min="0" step="0.1" value="24" inputmode="decimal"></div>
             <div class="field"><label for="cap-t">Tax and maintenance capex a year (₹ crore)</label><input id="cap-t" name="t" type="number" min="0" step="0.1" value="5" inputmode="decimal"></div>
             <div class="field"><label for="cap-d">Existing debt outstanding (₹ crore)</label><input id="cap-d" name="d" type="number" min="0" step="0.1" value="20" inputmode="decimal"></div>
@@ -120,7 +121,7 @@
             <h2>Refinancing cost and break-even</h2>
             <p>Whether moving a loan to a lower rate pays for itself once you add foreclosure charges, processing fees, stamp duty and legal costs.</p>
           </div>
-          <form class="tool-inputs" data-calc="refi" onsubmit="return false">
+          <form class="tool-inputs" data-calc="refi" data-no-submit>
             <div class="field"><label for="rf-o">Outstanding principal (₹ crore)</label><input id="rf-o" name="o" type="number" min="0" step="0.1" value="40" inputmode="decimal"></div>
             <div class="field"><label for="rf-n">Remaining tenor (years)</label><input id="rf-n" name="n" type="number" min="1" max="30" step="1" value="6"></div>
             <div class="field"><label for="rf-c">Current interest rate (%)</label><input id="rf-c" name="c" type="number" min="0" step="0.05" value="10.25" inputmode="decimal"></div>
@@ -142,7 +143,7 @@
             <h2>Debt service stress test</h2>
             <p>How your debt service coverage holds up if earnings fall and floating rates rise, and how much headroom you have before breaching a covenant.</p>
           </div>
-          <form class="tool-inputs" data-calc="risk" onsubmit="return false">
+          <form class="tool-inputs" data-calc="risk" data-no-submit>
             <div class="field"><label for="rk-e">Annual EBITDA (₹ crore)</label><input id="rk-e" name="e" type="number" min="0" step="0.1" value="24" inputmode="decimal"></div>
             <div class="field"><label for="rk-t">Tax and maintenance capex a year (₹ crore)</label><input id="rk-t" name="t" type="number" min="0" step="0.1" value="4" inputmode="decimal"></div>
             <div class="field"><label for="rk-d">Floating-rate debt outstanding (₹ crore)</label><input id="rk-d" name="d" type="number" min="0" step="0.1" value="60" inputmode="decimal"></div>
@@ -163,7 +164,7 @@
             <h2>Working capital assessment</h2>
             <p>Estimate your operating cycle and working capital gap, and compare two methods Indian banks commonly use to size fund-based limits.</p>
           </div>
-          <form class="tool-inputs" data-calc="wc" onsubmit="return false">
+          <form class="tool-inputs" data-calc="wc" data-no-submit>
             <div class="field"><label for="wc-s">Projected annual sales (₹ crore)</label><input id="wc-s" name="s" type="number" min="0" step="0.1" value="150" inputmode="decimal"></div>
             <div class="field"><label for="wc-c">Cost of goods sold (% of sales)</label><input id="wc-c" name="c" type="number" min="0" max="100" step="1" value="72"></div>
             <div class="field"><label for="wc-i">Inventory holding (days of COGS)</label><input id="wc-i" name="i" type="number" min="0" step="1" value="60"></div>
@@ -185,7 +186,7 @@
             <h2>Benchmark rate and spread</h2>
             <p>How a bank builds your interest rate: a published benchmark plus a spread for credit risk and business strategy. See your all-in rate, the annual interest bill, and what a lower spread is worth.</p>
           </div>
-          <form class="tool-inputs" data-calc="spread" onsubmit="return false">
+          <form class="tool-inputs" data-calc="spread" data-no-submit>
             <div class="field"><label for="sp-p">Loan amount (₹ crore)</label><input id="sp-p" name="p" type="number" min="0" step="0.1" value="50" inputmode="decimal"></div>
             <div class="field"><label for="sp-b">Benchmark</label><select id="sp-b" name="b"><option value="mclr">SBI 1-year MCLR</option><option value="eblr">SBI EBLR (repo-linked)</option><option value="repo">RBI repo rate</option></select></div>
             <div class="field"><label for="sp-s">Spread over the benchmark (% a year)</label><input id="sp-s" name="s" type="number" min="0" max="10" step="0.05" value="0.75" inputmode="decimal"></div>
@@ -214,7 +215,7 @@
       <nav class="footer-nav" aria-label="Footer">
         <a href="index.html#services">Services</a><a href="markets.html">Rates &amp; News</a><a href="tools.html">Tools</a><a href="resources.html">Resources</a><a href="fractional-cfo.html">Fractional CFO</a><a href="india-setup.html">India Set-up</a><a href="index.html#contact">Contact</a><a href="privacy.html">Privacy</a>
       </nav>
-      <p class="footer-contact"><a href="mailto:queries@akadvisors.in">queries@akadvisors.in</a> <span aria-hidden="true">·</span> <a href="tel:+919871588733">+91 98715 88733</a></p>
+      <p class="footer-contact"><a href="mailto:queries@akadvisors.in">queries@akadvisors.in</a> <a href="tel:+919871588733">+91 98715 88733</a></p>
       <p class="footer-legal">AK Advisors arranges debt on behalf of borrowers under an agreed, best-efforts mandate and is paid by the borrower only. We are an independent arranger: we do not lend, handle client funds or deal in securities. Lenders make their own decisions on approval, terms and timing. Nothing on this site is an offer of credit.</p>
       <p class="footer-copy">© <span id="year">2026</span> AK Advisors and Consultants</p>
     </div>

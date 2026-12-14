@@ -2,7 +2,8 @@
 <html lang="en-IN" class="no-js">
 <head>
   <meta charset="utf-8">
-  <script>document.documentElement.classList.remove("no-js");if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("motion-pending");setTimeout(function(){document.documentElement.classList.remove("motion-pending")},2500);}</script>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-XwWdy3h8RLzX10dUs9n/fCAkQc+XFysyIb7c80Ymdkw=' https://gc.zgo.at; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; connect-src 'self' https://api.web3forms.com https://*.goatcounter.com; form-action 'self' https://api.web3forms.com; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+  <script>document.documentElement.classList.remove("no-js");</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Business loan documents checklist, templates and MSME schemes in India | AK Advisors</title>
   <meta name="description" content="Documents Indian banks and NBFCs ask for on term loans, working capital and refinancing, free loan application templates, and government MSME credit schemes including CGTMSE, MCGS-MSME, Mudra, PMEGP and Stand-Up India.">
@@ -23,7 +24,7 @@
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="preload" href="assets/cormorant-garamond-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=f1214">
+  <link rel="stylesheet" href="styles.css?v=s1214">
 </head>
 <body class="dark-top">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -68,7 +69,6 @@
     <section class="section" id="documents" aria-labelledby="docs-title">
       <div class="wrap">
         <header class="section-head">
-          <p class="eyebrow">Document checklists</p>
           <h2 id="docs-title">What lenders will ask for</h2>
           <p class="section-intro" id="docs-note">Typical documents Indian banks and NBFCs ask for. Each lender has its own list.</p>
         </header>
@@ -82,7 +82,7 @@
         </div>
         <p style="margin-top:20px;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center">
           <a class="btn btn-outline" href="templates/AK_Document_Checklist.docx" download>Download checklist (Word)</a>
-          <button type="button" class="text-link link-btn" style="margin:0" onclick="window.print()">Print this page</button>
+          <button type="button" class="text-link link-btn" style="margin:0" data-print-page>Print this page</button>
         </p>
       </div>
     </section>
@@ -91,7 +91,6 @@
     <section class="section section-tint" id="templates" aria-labelledby="tpl-title">
       <div class="wrap">
         <header class="section-head">
-          <p class="eyebrow">Templates</p>
           <h2 id="tpl-title">Templates for your loan application</h2>
           <p class="section-intro">Formats that match how credit teams read a proposal. They are free to use, editable and contain no data.</p>
         </header>
@@ -130,7 +129,6 @@
     <section class="section" id="schemes" aria-labelledby="schemes-title">
       <div class="wrap">
         <header class="section-head">
-          <p class="eyebrow">Government of India</p>
           <h2 id="schemes-title">Central credit schemes for MSMEs</h2>
           <p class="section-intro">Credit guarantees and subsidies that make bank and NBFC loans easier to get. You apply through a lender. The scheme supports the loan, not the borrower directly.</p>
         </header>
@@ -170,7 +168,7 @@
             <p class="scheme-fit">Through banks, NBFCs and microfinance institutions. <a class="ext" href="https://www.mudra.org.in/" rel="noopener">mudra.org.in</a></p>
           </article>
           <article class="scheme">
-            <div class="scheme-top"><h3>Prime Minister's Employment Generation Programme</h3><span class="scheme-by">PMEGP · KVIC</span></div>
+            <div class="scheme-top"><h3>Prime Minister's Employment Generation Programme</h3><span class="scheme-by">PMEGP, run by KVIC</span></div>
             <p>A credit-linked subsidy for setting up new micro enterprises.</p>
             <dl>
               <dt>Project size</dt><dd>Up to ₹50 lakh (manufacturing) or ₹20 lakh (services)</dd>
@@ -221,7 +219,6 @@
     <section class="section section-tint" id="classification" aria-labelledby="class-title">
       <div class="wrap">
         <header class="section-head">
-          <p class="eyebrow">MSME classification</p>
           <h2 id="class-title">Is your business an MSME?</h2>
           <p class="section-intro">A business must stay within both limits. The thresholds were revised from 1 April 2025, so many mid-sized companies now qualify as medium enterprises.</p>
         </header>
@@ -246,7 +243,6 @@
     <section class="section" id="states" aria-labelledby="states-title">
       <div class="wrap">
         <header class="section-head">
-          <p class="eyebrow">State governments</p>
           <h2 id="states-title">State incentives for MSME borrowing</h2>
           <p class="section-intro">Most states add capital or interest subsidies on top of central schemes through their industrial or MSME policies. Benefits depend on location, sector and investment, and usually need prior registration with the state.</p>
         </header>
@@ -263,7 +259,7 @@
               </tbody>
             </table>
           </div>
-          <p class="tool-note">Indicative only. State policies are revised regularly and rates and caps vary by scheme. Confirm current terms with the state industries department before relying on them.</p>
+          <p class="tool-note">These figures are indicative. State policies are revised regularly and rates and caps vary by scheme. Confirm current terms with the state industries department before relying on them.</p>
         </div>
         <div class="notice">
           <p><strong>Not sure which schemes apply?</strong> We look at central and state support when we structure a financing case, so the lender pack reflects any guarantee or subsidy you are eligible for.</p>
@@ -279,7 +275,7 @@
       <nav class="footer-nav" aria-label="Footer">
         <a href="index.html#services">Services</a><a href="markets.html">Rates &amp; News</a><a href="tools.html">Tools</a><a href="resources.html">Resources</a><a href="fractional-cfo.html">Fractional CFO</a><a href="india-setup.html">India Set-up</a><a href="index.html#contact">Contact</a><a href="privacy.html">Privacy</a>
       </nav>
-      <p class="footer-contact"><a href="mailto:queries@akadvisors.in">queries@akadvisors.in</a> <span aria-hidden="true">·</span> <a href="tel:+919871588733">+91 98715 88733</a></p>
+      <p class="footer-contact"><a href="mailto:queries@akadvisors.in">queries@akadvisors.in</a> <a href="tel:+919871588733">+91 98715 88733</a></p>
       <p class="footer-legal">AK Advisors arranges debt on behalf of borrowers under an agreed, best-efforts mandate and is paid by the borrower only. We are an independent arranger: we do not lend, handle client funds or deal in securities. Lenders make their own decisions on approval, terms and timing. Nothing on this site is an offer of credit.</p>
       <p class="footer-copy">© <span id="year">2026</span> AK Advisors and Consultants</p>
     </div>

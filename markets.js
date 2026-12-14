@@ -115,7 +115,7 @@
       tip.hidden = false;
       tip.style.left = Math.min(Math.max(px * sc, 80), r.width - 80) + "px";
       tip.style.top = (yv(Math.max(p.a, p.b)) * sc) + "px";
-      tip.innerHTML = "<strong>" + MONTHS[+p.m.slice(5, 7) - 1] + " " + p.m.slice(0, 4) + "</strong><br>MCLR " + pct(p.a) + " · Repo " + pct(p.b) + "<br>Spread " + Math.round((p.a - p.b) * 100) + " bps";
+      tip.innerHTML = "<strong>" + MONTHS[+p.m.slice(5, 7) - 1] + " " + p.m.slice(0, 4) + "</strong><br>MCLR " + pct(p.a) + "<br>Repo " + pct(p.b) + "<br>Spread " + Math.round((p.a - p.b) * 100) + " bps";
     }
     function hide() { tip.hidden = true; line.setAttribute("visibility", "hidden"); }
     svgEl.addEventListener("mousemove", function (e) {
@@ -281,7 +281,7 @@
     });
     $("deal-count").textContent = rows.length + " of " + items.length + " deals shown";
     $("deal-rows").innerHTML = rows.length ? rows.map(function (d) {
-      var tp = [d.tenor, d.pricing].filter(Boolean).join(" · ");
+      var tp = [d.tenor, d.pricing].filter(Boolean).join(", ");
       return "<tr><td>" + fd(d.date) + "</td>" +
         '<td><span class="deal-borrower">' + (d.url ? '<a href="' + href(d.url) + '" rel="noopener">' + esc(d.borrower) + "</a>" : esc(d.borrower)) + '</span><span class="deal-sub">' + esc(d.sector) + "</span></td>" +
         '<td><span class="deal-chip">' + esc(d.facility) + "</span>" + (d.purpose ? '<span class="deal-sub">' + esc(d.purpose) + "</span>" : "") + "</td>" +

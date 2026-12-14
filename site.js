@@ -35,6 +35,12 @@ var AK_CONFIG = {
 
 (function () {
   "use strict";
+
+  /* Calculator forms recalculate as you type: never submit them.
+     Kept here instead of inline onsubmit/onclick attributes, which the
+     Content-Security-Policy blocks. */
+  document.addEventListener("submit", function (e) { if (e.target.hasAttribute("data-no-submit")) e.preventDefault(); });
+  document.addEventListener("click", function (e) { if (e.target.closest("[data-print-page]")) window.print(); });
   var C = AK_CONFIG;
 
   /* ---------- Mobile navigation ---------- */
@@ -433,7 +439,7 @@ var AK_CONFIG = {
         '<div class="qc-col"><p class="qc-k">What lenders look at first</p><ul>' + k.look.map(function (l) { return "<li>" + l + "</li>"; }).join("") + "</ul></div>" +
         (flags.length ? '<div class="qc-col qc-flags"><p class="qc-k">Worth knowing</p><ul>' + flags.map(function (l) { return "<li>" + l + "</li>"; }).join("") + "</ul></div>" : "") +
         '<div class="qc-actions"><a class="btn" href="#contact" data-book data-book-type="' + esc(k.label) + '"' + (a > 0 ? ' data-book-amount="' + a + '"' : "") + ' data-book-details="' + esc(details) + '">Request a confidential callback</a>' +
-        '<a class="text-link" href="resources.html?docs=' + k.docs + '#documents">Documents you will need →</a></div>';
+        '<a class="text-link" href="resources.html?docs=' + k.docs + '#documents">Documents you will need</a></div>';
     };
     qc.addEventListener("input", runQC);
     qc.addEventListener("change", runQC);
