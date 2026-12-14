@@ -3,11 +3,11 @@
   ------------------------------------------------------------------
   This is the only file to edit when rates or news change.
   Every figure has a date and a source. Update `asOf` whenever you edit.
-  Sources were checked on 6 Dec 2026. Re-check official pages before each update.
+  Sources were checked on 14 Dec 2026. Re-check official pages before each update.
 */
 window.AK_DATA = {
-  asOf: "6 December 2026",
-  asOfISO: "2026-12-06",      // date the figures were last checked against sources (YYYY-MM-DD)
+  asOf: "14 December 2026",
+  asOfISO: "2026-12-14",      // date the figures were last checked against sources (YYYY-MM-DD)
   reviewEveryDays: 14,        // after this many days the site shows an "may be out of date" note
 
   /* ---------- RBI policy rates (rbi.org.in "Current Rates") ---------- */
@@ -48,10 +48,10 @@ window.AK_DATA = {
   sbi: {
     source: { label: "State Bank of India: MCLR", url: "https://sbi.bank.in/web/interest-rates/interest-rates/mclr" },
     historySource: { label: "SBI MCLR historical data", url: "https://sbi.bank.in/web/interest-rates/interest-rates/mclr-historical-data" },
-    eblr: { value: "8.15% + CRP + BSP", effective: "15 October 2026 (no revision published as of 6 December 2026)", previous: "7.90% + CRP + BSP",
-            source: { label: "SBI: EBLR/RLLR", url: "https://sbi.bank.in/web/interest-rates/external-benchmark-based-lending-rate" } },
+    eblr: { value: "8.15% + CRP + BSP", effective: "15 October 2026 (no revision published as of 14 December 2026)", previous: "7.90% + CRP + BSP",
+            source: { label: "SBI: EBLR historical data", url: "https://sbi.bank.in/web/interest-rates/eblr-historical-data" } },
     rllr: { value: "7.75% + CRP", effective: "15 October 2026" },
-    current: { effective: "15 November 2026 (unchanged from 15 October 2026; no revision published as of 6 December 2026)",
+    current: { effective: "15 November 2026 (unchanged from 15 October 2026; no revision published as of 14 December 2026)",
       tenors: [["Overnight", 7.85], ["1 month", 7.85], ["3 months", 8.40], ["6 months", 8.75],
                ["1 year", 8.85], ["2 years", 8.90], ["3 years", 8.95]] },
     /* columns: date, ON, 1M, 3M, 6M, 1Y, 2Y, 3Y. Chronological order */
@@ -120,6 +120,14 @@ window.AK_DATA = {
 
   /* ---------- News: newest first. Keep each summary factual and short ---------- */
   news: [
+    { date: "2026-12-08", tag: "Bank rates",
+      title: "PNB, Canara Bank and HDFC Bank pass on the repo rate rise",
+      summary: "PNB's repo-linked lending rate rises to 8.85% from 8.35% and Canara Bank's EBLR to 8.75% from 8.25%, both from 5 December. HDFC Bank's base rate moves to 8.75% from 7 December. SBI's EBLR is still 8.15%, unchanged since 15 October.",
+      source: "PSU Connect", url: "https://www.psuconnect.in/bank-news/six-banks-including-hdfc-and-pnb-hike-lending-rates-after-rbi-raises-repo-rate-to-6-percent/69078" },
+    { date: "2026-12-08", tag: "Credit markets",
+      title: "Government borrowing cost rises after the rate hike",
+      summary: "The government raised ₹36,000 crore through 15-year and 50-year bonds at a weighted average cost of 7.67%, up from 7.46%. Banking system liquidity was in surplus at about ₹1.4 lakh crore, but advance tax outflows are expected to tighten it.",
+      source: "ANI, via WebIndia123", url: "https://news.webindia123.com/news/Articles/Business/20261208/4529729.html" },
     { date: "2026-12-04", tag: "Policy",
       title: "RBI raises repo rate by 50 bps to 6.00%, its second rise in two meetings",
       summary: "The MPC voted 5–1 for the increase (one member preferred 25 bps) and kept its calibrated tightening stance. SDF is now 5.75%; MSF and Bank Rate 6.25%. The RBI projects 2026-27 CPI inflation at 5.3% and GDP growth at 7.5%. The next meeting is on 3–5 February 2027.",
@@ -167,7 +175,7 @@ window.AK_DATA = {
     { date: "2026-10-15", tag: "Bank rates",
       title: "SBI raises MCLR by 15 bps and EBLR by 25 bps",
       summary: "One-year MCLR rises to 8.85%. EBLR moves to 8.15% + CRP + BSP following the repo rate increase.",
-      source: "State Bank of India", url: "https://sbi.bank.in/web/interest-rates/external-benchmark-based-lending-rate" },
+      source: "State Bank of India", url: "https://sbi.bank.in/web/interest-rates/eblr-historical-data" },
     { date: "2026-10-07", tag: "Policy",
       title: "RBI raises repo rate to 5.50%, its first increase since February 2023",
       summary: "The MPC voted unanimously for a 25 bps rise and changed its stance to calibrated tightening. SDF is 5.25%; MSF and Bank Rate are 5.75%.",
