@@ -6,7 +6,9 @@
   var $ = function (id) { return document.getElementById(id); };
   var pct = function (v) { return v.toFixed(2) + "%"; };
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
-  var src = function (o) { return 'Source: <a href="' + o.url + '" rel="noopener">' + esc(o.label) + "</a>"; };
+  // Only http(s) links, escaped for the attribute
+  var href = function (u) { u = String(u || ""); return /^https?:\/\//i.test(u) ? esc(u) : "#"; };
+  var src = function (o) { return 'Source: <a href="' + href(o.url) + '" rel="noopener">' + esc(o.label) + "</a>"; };
   var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   var fmtDate = function (iso) { var p = iso.split("-"); return +p[2] + " " + MONTHS[+p[1] - 1] + " " + p[0]; };
 
@@ -157,7 +159,7 @@
   ht.querySelector("tbody").innerHTML = hist.slice().reverse().map(function (r) {
     return "<tr><td>" + fmtDate(r[0]) + "</td>" + r.slice(1).map(function (v) { return '<td class="num">' + v.toFixed(2) + "</td>"; }).join("") + '<td class="num">' + valueAt(repo, r[0], 1).toFixed(2) + "</td></tr>";
   }).join("");
-  $("history-source").innerHTML = 'Sources: <a href="' + D.sbi.historySource.url + '" rel="noopener">' + esc(D.sbi.historySource.label) + '</a>; RBI monetary policy statements. The table lists the dates SBI changed its MCLR.';
+  $("history-source").innerHTML = 'Sources: <a href="' + href(D.sbi.historySource.url) + '" rel="noopener">' + esc(D.sbi.historySource.label) + '</a>; RBI monetary policy statements. The table lists the dates SBI changed its MCLR.';
 
   /* ---------- Ladder ---------- */
   var s1y = D.sbi.current.tenors.filter(function (t) { return t[0] === "1 year"; })[0][1];
@@ -200,7 +202,7 @@
   function renderNews(tag) {
     $("news-list").innerHTML = news.filter(function (n) { return tag === "All" || n.tag === tag; }).map(function (n) {
       return '<li class="news-item"><div><time class="news-date" datetime="' + n.date + '">' + fmtDate(n.date) + '</time><br><span class="news-tag">' + esc(n.tag) + "</span></div>" +
-        "<div><h3>" + esc(n.title) + "</h3><p>" + esc(n.summary) + '</p><p class="news-src">Source: <a href="' + n.url + '" rel="noopener">' + esc(n.source) + "</a></p></div></li>";
+        "<div><h3>" + esc(n.title) + "</h3><p>" + esc(n.summary) + '</p><p class="news-src">Source: <a href="' + href(n.url) + '" rel="noopener">' + esc(n.source) + "</a></p></div></li>";
     }).join("");
   }
   nf.addEventListener("click", function (e) {
@@ -281,7 +283,7 @@
     $("deal-rows").innerHTML = rows.length ? rows.map(function (d) {
       var tp = [d.tenor, d.pricing].filter(Boolean).join(" · ");
       return "<tr><td>" + fd(d.date) + "</td>" +
-        '<td><span class="deal-borrower">' + (d.url ? '<a href="' + esc(d.url) + '" rel="noopener">' + esc(d.borrower) + "</a>" : esc(d.borrower)) + '</span><span class="deal-sub">' + esc(d.sector) + "</span></td>" +
+        '<td><span class="deal-borrower">' + (d.url ? '<a href="' + href(d.url) + '" rel="noopener">' + esc(d.borrower) + "</a>" : esc(d.borrower)) + '</span><span class="deal-sub">' + esc(d.sector) + "</span></td>" +
         '<td><span class="deal-chip">' + esc(d.facility) + "</span>" + (d.purpose ? '<span class="deal-sub">' + esc(d.purpose) + "</span>" : "") + "</td>" +
         "<td>" + esc(d.lenders || "Not disclosed") + "</td>" +
         '<td class="num">' + amt(d) + "</td>" +

@@ -1415,3 +1415,6 @@ body { font-variant-numeric: lining-nums; }
 .rate-brief ul { margin: 0 0 16px; padding-left: 18px; color: var(--muted); font-size: 16px; line-height: 1.6; max-width: 70ch; }
 .rate-brief li + li { margin-top: 10px; }
 .rate-brief li strong { color: var(--charcoal); font-weight: 600; }
+
+/* Programmatic focus target for the skip link and in-page anchors */
+#main:focus, [tabindex="-1"]:focus:not(:focus-visible) { outline: none; }

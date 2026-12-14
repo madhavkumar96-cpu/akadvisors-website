@@ -17,7 +17,7 @@ if (box && wide && webglOK()) init();
 
 function init() {
   const W = () => box.clientWidth, H = () => box.clientHeight;
-  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "low-power" });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   renderer.setSize(W(), H());
   renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -73,31 +73,43 @@ function init() {
     wrap.scale.setScalar(Math.max(s, 0.6));
   }
   fit();
-  window.addEventListener("resize", fit);
+  let resizeTimer = 0;
+  window.addEventListener("resize", () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => { fit(); dirty = true; }, 150);
+  });
 
   // Input: pointer tilt and scroll turn, eased
-  let px = 0, py = 0, tx = 0, ty = 0, scrollT = 0;
+  let px = 0, py = 0, tx = 0, ty = 0, scrollT = 0, dirty = true;
   window.addEventListener("pointermove", (e) => {
     tx = (e.clientX / window.innerWidth - 0.5) * 2;
     ty = (e.clientY / window.innerHeight - 0.5) * 2;
+    dirty = true;
   }, { passive: true });
   const heroEl = document.querySelector(".hero");
   function onScroll() {
     const r = heroEl.getBoundingClientRect();
     scrollT = Math.min(Math.max(-r.top / r.height, 0), 1);
+    dirty = true;
   }
   window.addEventListener("scroll", onScroll, { passive: true });
 
   let visible = true;
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { threshold: 0 }).observe(box);
 
+  // Render at most ~30 fps, only while the hero is on screen; with reduced motion,
+  // render only when the size changes (the pose is fixed).
   const clock = new THREE.Clock();
-  let shown = false;
-  function frame() {
+  const FRAME_MS = 1000 / 30;
+  let shown = false, last = 0;
+  function frame(now = 0) {
     requestAnimationFrame(frame);
     if (!visible && shown) return;
+    if (reduce && shown && !dirty) return;
+    if (now - last < FRAME_MS && shown) return;
+    last = now; dirty = false;
     const t = clock.getElapsedTime();
-    px += (tx - px) * 0.05; py += (ty - py) * 0.05;
+    px += (tx - px) * 0.1; py += (ty - py) * 0.1;
     if (reduce) {
       wrap.rotation.set(0.05, -0.35, 0);
     } else {

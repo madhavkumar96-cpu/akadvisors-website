@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=rt1206">
+  <link rel="stylesheet" href="styles.css?v=rt1214">
   <style>
     @media (max-width: 820px) {
       .table-scroll.can-scroll tr > :first-child { position: sticky; left: 0; background: var(--grey, #f6f7f9); box-shadow: 1px 0 var(--line, #d6dde4); }
@@ -55,7 +55,7 @@
     </div>
   </header>
 
-  <main id="main">
+  <main id="main" tabindex="-1">
     <section class="page-hero" aria-labelledby="page-title">
       <div class="wrap">
         <p class="crumbs"><a href="index.html">Home</a> / Rates &amp; News</p>
@@ -287,13 +287,13 @@
     </div>
   </footer>
 
-  <script src="data/market-data.js?v=rt1206" defer></script>
+  <script src="data/market-data.js?v=rt1214" defer></script>
   <script src="data/deals.js" defer></script>
   <script src="site.js" defer></script>
   <script src="markets.js?v=rt1206" defer></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+  <script src="assets/gsap.min.js" defer></script>
+  <script src="assets/ScrollTrigger.min.js" defer></script>
+  <script src="assets/lenis.min.js" defer></script>
   <script src="motion.js" defer></script>
 </body>
 </html>

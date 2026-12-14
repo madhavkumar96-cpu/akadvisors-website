@@ -62,7 +62,7 @@
   /* Deep link: resources.html?docs=refi */
   var want = new URLSearchParams(location.search).get("docs");
   if (want) {
-    var btn = tabs.querySelector('button[data-id="' + want + '"]');
+    var btn = Array.prototype.filter.call(tabs.querySelectorAll("button[data-id]"), function (b) { return b.getAttribute("data-id") === want; })[0];
     if (btn) btn.click();
   }
 })();

@@ -29,7 +29,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=rt1206">
+  <link rel="stylesheet" href="styles.css?v=rt1214">
 
   <!-- Structured data: no physical address by design -->
   <script type="application/ld+json">
@@ -191,7 +191,7 @@
     </div>
   </header>
 
-  <main id="main">
+  <main id="main" tabindex="-1">
 
     <!-- ============ 1. HERO ============ -->
     <section class="hero" aria-labelledby="hero-title">
@@ -729,13 +729,13 @@
     </div>
   </footer>
 
-  <script src="data/market-data.js?v=rt1206" defer></script>
+  <script src="data/market-data.js?v=rt1214" defer></script>
   <script src="site.js" defer></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+  <script src="assets/gsap.min.js" defer></script>
+  <script src="assets/ScrollTrigger.min.js" defer></script>
+  <script src="assets/lenis.min.js" defer></script>
   <script src="motion.js" defer></script>
-  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+  <script type="importmap">{"imports":{"three":"./assets/three.module.min.js","three/addons/environments/RoomEnvironment.js":"./assets/RoomEnvironment.js"}}</script>
   <script>
     window.addEventListener("load", function () {
       if (!matchMedia("(min-width: 821px) and (prefers-reduced-motion: no-preference)").matches) return;

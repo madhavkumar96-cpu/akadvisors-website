@@ -372,7 +372,7 @@ var AK_CONFIG = {
     document.head.appendChild(gc);
     document.addEventListener("click", function (e) {
       var a = e.target.closest("[data-book]"); if (a) window.akTrack("cta-click: " + a.textContent.trim().slice(0, 40));
-      var t = e.target.closest('a[href^="tel:"], a[href^="https://wa.me"], a[href^="mailto:"]'); if (t) window.akTrack("contact: " + t.getAttribute("href").split(":")[0].split("?")[0]);
+      var t = e.target.closest('a[href^="tel:"], a[href^="https://wa.me"], a[href^="mailto:"]'); if (t) { var th = t.getAttribute("href"); window.akTrack("contact: " + (th.indexOf("https://wa.me") === 0 ? "whatsapp" : th.split(":")[0])); }
     });
   }
 

@@ -16,6 +16,18 @@
 
   /* ---------- Smooth scroll ---------- */
   var lenis = null;
+  // Look up an in-page target from a hash without throwing on malformed values
+  function hashTarget(hash) {
+    if (!hash || hash === "#") return null;
+    var id = hash.slice(1);
+    try { id = decodeURIComponent(id); } catch (err) { /* keep raw */ }
+    return document.getElementById(id);
+  }
+  // Move keyboard focus to a scrolled-to target (skip link, in-page anchors)
+  function focusTarget(el) {
+    if (!el.matches('a[href], button, input, select, textarea, [tabindex]')) el.setAttribute("tabindex", "-1");
+    el.focus({ preventScroll: true });
+  }
   if (window.Lenis) {
     lenis = new window.Lenis({ duration: 1.1, easing: function (t) { return Math.min(1, 1.001 - Math.pow(2, -10 * t)); }, smoothWheel: true });
     lenis.on("scroll", ST.update);
@@ -27,10 +39,11 @@
       if (!a || a.hasAttribute("data-book")) return;
       var url = new URL(a.href, location.href);
       if (url.pathname !== location.pathname || !url.hash || url.hash === "#") return;
-      var target = document.querySelector(url.hash);
+      var target = hashTarget(url.hash);
       if (!target) return;
       e.preventDefault();
       lenis.scrollTo(target, { offset: -76, duration: 1.2 });
+      focusTarget(target);
       history.pushState(null, "", url.hash);
     });
     // Pause smooth scroll while the booking dialog is open
@@ -38,7 +51,7 @@
       if (root.classList.contains("dialog-open")) lenis.stop(); else lenis.start();
     }).observe(root, { attributes: true, attributeFilter: ["class"] });
     if (location.hash) {
-      var t0 = document.querySelector(location.hash);
+      var t0 = hashTarget(location.hash);
       if (t0) setTimeout(function () { lenis.scrollTo(t0, { offset: -76, immediate: true }); }, 50);
     }
   }
