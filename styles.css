@@ -1613,3 +1613,11 @@ h3, .brand-name { letter-spacing: 0; }
   .cf-label { padding: 16px 16px 8px; }
   .cf-label dl div { padding: 6px 0; font-size: 12px; }
 }
+
+/* ============ Inner pages (16 Dec 2026) ============ */
+/* Rate tiles: label, figure and note on their own lines */
+.rate-tile { display: flex; flex-direction: column; gap: 4px; }
+.rate-tile :is(.snap-label, .snap-value, .snap-meta) { display: block; }
+/* No compass watermarks */
+.contact::after, .page-hero::after, .cta-band::after, .track::after { content: none; display: none; }
+.rate-tile .snap-label { min-height: 2.8em; line-height: 1.4; }
