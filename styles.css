@@ -1489,3 +1489,48 @@ body { font-variant-numeric: lining-nums; }
 .scroll-cue { display: none !important; }
 .scroll-hint::after { content: none; animation: none; }
 .hero-art img { animation: none !important; }
+
+/* ============ Unslop polish (16 Dec 2026) ============
+   Sentence-case labels, no hover sheen or lift, flat chart bars,
+   a plainer sample document and no stray shadows. */
+
+/* Labels: sentence case, no wide tracking */
+.eyebrow, .brand-sub, .step-gets span, thead th, .partner-role, .contact-label,
+.snap-label, .hub-kicker, .ladder .tag, .news-tag, .result-label, .scheme-by,
+.deal-chip, .svc-label, .g-month, .step-weeks, .track-sectors span, .mandate-dl dt,
+.qc-k, .cfo-k, .op-doc, .op-cell small, .form-steps, .swipe-hint,
+.snap-label, .hub-kicker, .result-label, table.stack td::before {
+  text-transform: none; letter-spacing: 0;
+}
+.brand-sub { font-size: 12px; margin-top: 2px; }
+.ladder .tag, .news-tag, .svc-label, .g-month, .track-sectors span, .mandate-dl dt,
+.op-cell small, .deal-chip { font-size: 12px; }
+.qc-k, .cfo-k { font-size: 12px !important; }
+.contact-label, .snap-label, .hub-kicker, .result-label, thead th, .scheme-by { font-size: 13px; }
+.step-weeks, .form-steps, .partner-role { font-size: 14px; }
+.op-doc { font-size: 11px; }
+@media (max-width: 640px) { table.stack td::before { font-size: 12px; } }
+
+/* Buttons: no light sweep, no hover shadow */
+.btn::after { content: none; display: none; }
+.btn:hover, .btn-light:hover, .hero .btn:hover { box-shadow: none; }
+
+/* Header: the border is enough */
+.site-header.is-scrolled { box-shadow: none; }
+
+/* Timeline bars: flat, one gold step */
+.g-bar { border-radius: 2px; background: var(--charcoal); }
+.g-row:nth-child(6) .g-bar { background: var(--gold); }
+
+/* Sample document: level, one soft shadow, a plain label */
+.op-paper { transform: none; box-shadow: 0 8px 24px -16px rgba(29,39,48,.3); }
+.op-stamp {
+  right: 22px; top: 22px; transform: none; padding: 0; background: none;
+  color: var(--gold-text, var(--gold)); font-size: 12px; letter-spacing: 0; text-transform: none;
+}
+.op-doc { margin-right: 64px; }
+.op-cell { transition: border-color .2s ease; }
+.op-cell.is-on { box-shadow: none; transform: none; }
+
+/* Partner photo: no drop shadow, a hairline instead */
+.partner-photo { box-shadow: none; border: 1px solid var(--line); transition: filter .3s ease; }
