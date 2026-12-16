@@ -1534,3 +1534,13 @@ body { font-variant-numeric: lining-nums; }
 
 /* Partner photo: no drop shadow, a hairline instead */
 .partner-photo { box-shadow: none; border: 1px solid var(--line); transition: filter .3s ease; }
+
+/* ============ Type tidy (16 Dec 2026) ============
+   Normal tracking on small headings; sizes rounded onto 11/12/13/14/16. */
+h3, .brand-name { letter-spacing: 0; }
+.chart .lbl, .qc-disclaimer, .op-co, .op-cell ul { font-size: 13px; }
+.hbars li, .scheme dl, .state-table td, .state-table th, .deals-table th, .deals-table td { font-size: 14px; }
+.hero .btn, .enquiry .btn-block { font-size: 16px; }
+.op-doc, .op-foot { font-size: 11px; }
+.op-cell small { font-size: 12px; }
+@media (max-width: 640px) { .g-head .g-month { font-size: 11px; } }
