@@ -3,11 +3,11 @@
   ------------------------------------------------------------------
   This is the only file to edit when rates or news change.
   Every figure has a date and a source. Update `asOf` whenever you edit.
-  Sources were checked on 14 Dec 2026. Re-check official pages before each update.
+  Sources were checked on 17 Dec 2026. Re-check official pages before each update.
 */
 window.AK_DATA = {
-  asOf: "14 December 2026",
-  asOfISO: "2026-12-14",      // date the figures were last checked against sources (YYYY-MM-DD)
+  asOf: "17 December 2026",
+  asOfISO: "2026-12-17",      // date the figures were last checked against sources (YYYY-MM-DD)
   reviewEveryDays: 14,        // after this many days the site shows an "may be out of date" note
 
   /* ---------- RBI policy rates (rbi.org.in "Current Rates") ---------- */
@@ -28,7 +28,7 @@ window.AK_DATA = {
     marketRanges: [
       { name: "Savings deposit rate", low: 2.50, high: 2.50, kind: "save" },
       { name: "Term deposit rate, over 1 year", low: 6.00, high: 6.80, kind: "save" },
-      { name: "MCLR, overnight", low: 7.85, high: 8.10, kind: "borrow" },
+      { name: "MCLR, overnight", low: 7.85, high: 8.20, kind: "borrow" },
       { name: "Base rate", low: 8.40, high: 10.00, kind: "borrow" }
     ]
   },
@@ -48,12 +48,12 @@ window.AK_DATA = {
   sbi: {
     source: { label: "State Bank of India: MCLR", url: "https://sbi.bank.in/web/interest-rates/interest-rates/mclr" },
     historySource: { label: "SBI MCLR historical data", url: "https://sbi.bank.in/web/interest-rates/interest-rates/mclr-historical-data" },
-    eblr: { value: "8.15% + CRP + BSP", effective: "15 October 2026 (no revision published as of 14 December 2026)", previous: "7.90% + CRP + BSP",
+    eblr: { value: "8.65% + CRP + BSP", effective: "15 December 2026", previous: "8.15% + CRP + BSP",
             source: { label: "SBI: EBLR historical data", url: "https://sbi.bank.in/web/interest-rates/eblr-historical-data" } },
-    rllr: { value: "7.75% + CRP", effective: "15 October 2026" },
-    current: { effective: "15 November 2026 (unchanged from 15 October 2026; no revision published as of 14 December 2026)",
-      tenors: [["Overnight", 7.85], ["1 month", 7.85], ["3 months", 8.40], ["6 months", 8.75],
-               ["1 year", 8.85], ["2 years", 8.90], ["3 years", 8.95]] },
+    rllr: { value: "8.25% + CRP", effective: "15 December 2026", previous: "7.75% + CRP" },
+    current: { effective: "15 December 2026 (raised 10–15 bps across tenors)",
+      tenors: [["Overnight", 8.00], ["1 month", 8.00], ["3 months", 8.50], ["6 months", 8.85],
+               ["1 year", 8.95], ["2 years", 9.00], ["3 years", 9.05]] },
     /* columns: date, ON, 1M, 3M, 6M, 1Y, 2Y, 3Y. Chronological order */
     columns: ["Overnight", "1 month", "3 months", "6 months", "1 year", "2 years", "3 years"],
     history: [
@@ -81,20 +81,21 @@ window.AK_DATA = {
       ["2024-10-15",8.20,8.20,8.50,8.85,8.95,9.05,9.10],["2024-11-15",8.20,8.20,8.55,8.90,9.00,9.05,9.10],
       ["2025-07-15",7.95,7.95,8.35,8.70,8.80,8.85,8.90],["2025-08-15",7.90,7.90,8.30,8.65,8.75,8.80,8.85],
       ["2025-12-15",7.85,7.85,8.25,8.60,8.70,8.75,8.80],["2026-10-15",7.85,7.85,8.40,8.75,8.85,8.90,8.95],
-      ["2026-11-15",7.85,7.85,8.40,8.75,8.85,8.90,8.95]
+      ["2026-11-15",7.85,7.85,8.40,8.75,8.85,8.90,8.95],
+      ["2026-12-15",8.00,8.00,8.50,8.85,8.95,9.00,9.05]
     ]
   },
 
   /* ---------- India vs world ---------- */
   global: {
     policyRates: {
-      asOf: "India as of 4 December 2026, others mid-November 2026",
-      source: { label: "Reserve Bank of India, 4 Dec 2026; KPMG central bank scanner, Nov 2026; US Federal Reserve H.15", url: "https://kpmg.com/us/en/articles/2026/november-2026-central-bank-scanner.html" },
+      asOf: "India 4 Dec, US 9 Dec, UK and euro area 17 Dec, Japan mid-November 2026",
+      source: { label: "RBI, 4 Dec 2026; Federal Reserve, 9 Dec 2026; Bank of England and ECB, 17 Dec 2026; KPMG central bank scanner, Nov 2026 (Japan)", url: "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm" },
       rows: [
         { country: "India", bank: "RBI repo rate", value: 6.00, highlight: true },
         { country: "United Kingdom", bank: "Bank Rate", value: 4.00 },
-        { country: "United States", bank: "Fed funds target (upper bound, 3.75–4.00%)", value: 4.00 },
-        { country: "Euro area", bank: "ECB policy rate", value: 2.65 },
+        { country: "United States", bank: "Fed funds target (upper bound, 4.00–4.25%)", value: 4.25 },
+        { country: "Euro area", bank: "ECB main refinancing rate (from 23 Dec)", value: 2.90 },
         { country: "Japan", bank: "BoJ short-term rate", value: 1.25 }
       ]
     },
@@ -120,6 +121,14 @@ window.AK_DATA = {
 
   /* ---------- News: newest first. Keep each summary factual and short ---------- */
   news: [
+    { date: "2026-12-17", tag: "Global",
+      title: "ECB raises rates by 25 bps; Bank of England holds at 4%",
+      summary: "The ECB's deposit facility rate rises to 2.75% and its main refinancing rate to 2.90%, from 23 December. The Bank of England kept Bank Rate at 4% on a 5–4 vote; four members wanted 4.25%. The US Fed raised its target range to 4.00–4.25% on 9 December.",
+      source: "European Central Bank", url: "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/key_ecb_interest_rates/html/index.en.html" },
+    { date: "2026-12-15", tag: "Bank rates",
+      title: "SBI raises EBLR by 50 bps and MCLR by up to 15 bps",
+      summary: "From 15 December, SBI's EBLR is 8.65% + CRP + BSP (from 8.15%) and its RLLR 8.25% + CRP (from 7.75%). The one-year MCLR rises to 8.95% from 8.85%, and the overnight MCLR to 8.00% from 7.85%.",
+      source: "State Bank of India", url: "https://sbi.bank.in/web/interest-rates/interest-rates/mclr" },
     { date: "2026-12-08", tag: "Bank rates",
       title: "PNB, Canara Bank and HDFC Bank pass on the repo rate rise",
       summary: "PNB's repo-linked lending rate rises to 8.85% from 8.35% and Canara Bank's EBLR to 8.75% from 8.25%, both from 5 December. HDFC Bank's base rate moves to 8.75% from 7 December. SBI's EBLR is still 8.15%, unchanged since 15 October.",
@@ -180,13 +189,13 @@ window.AK_DATA = {
       title: "RBI raises repo rate to 5.50%, its first increase since February 2023",
       summary: "The MPC voted unanimously for a 25 bps rise and changed its stance to calibrated tightening. SDF is 5.25%; MSF and Bank Rate are 5.75%.",
       source: "Reserve Bank of India", url: "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63839" },
-    { date: "2026-03-21", tag: "MSME",
-      title: "Government revises Mutual Credit Guarantee Scheme for MSME manufacturers and exporters",
-      summary: "The changes aim to widen credit for plant, machinery and equipment purchases, including by exporter MSMEs.",
-      source: "All India Radio News", url: "https://www.newsonair.gov.in/government-revises-mutual-credit-guarantee-scheme-to-support-msme-manufacturers-exporters" },
     { date: "2026-03-31", tag: "Credit markets",
       title: "Bank credit up 18% and NBFC credit up 16.6% year on year",
       summary: "EY's H1 2026 private credit update also reports large-corporate credit growth of 14% as of March 2026.",
-      source: "EY India", url: "https://www.ey.com/content/dam/ey-unified-site/ey-com/en-in/insights/strategy-transactions/documents/2026/ey-private-credit-in-india-h1-2026-update.pdf" }
+      source: "EY India", url: "https://www.ey.com/content/dam/ey-unified-site/ey-com/en-in/insights/strategy-transactions/documents/2026/ey-private-credit-in-india-h1-2026-update.pdf" },
+    { date: "2026-03-21", tag: "MSME",
+      title: "Government revises Mutual Credit Guarantee Scheme for MSME manufacturers and exporters",
+      summary: "The changes aim to widen credit for plant, machinery and equipment purchases, including by exporter MSMEs.",
+      source: "All India Radio News", url: "https://www.newsonair.gov.in/government-revises-mutual-credit-guarantee-scheme-to-support-msme-manufacturers-exporters" }
   ]
 };
