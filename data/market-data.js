@@ -3,17 +3,19 @@
   ------------------------------------------------------------------
   This is the only file to edit when rates or news change.
   Every figure has a date and a source. Update `asOf` whenever you edit.
-  Sources were checked on 17 Dec 2026. Re-check official pages before each update.
+  Rates were checked on 28 Dec 2026. Re-check official pages before each update.
 */
 window.AK_DATA = {
-  asOf: "17 December 2026",
-  asOfISO: "2026-12-17",      // date the figures were last checked against sources (YYYY-MM-DD)
+  asOf: "28 December 2026",
+  asOfISO: "2026-12-28",      // date the figures were last checked against sources (YYYY-MM-DD)
   reviewEveryDays: 14,        // after this many days the site shows an "may be out of date" note
 
   /* ---------- RBI policy rates (rbi.org.in "Current Rates") ---------- */
   rbi: {
     effective: "4 December 2026",
     source: { label: "Reserve Bank of India", url: "https://www.rbi.org.in/" },
+    policySource: { label: "RBI decision, 4 December", url: "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64116" },
+    rangeSource: { label: "RBI weekly figures, 25 December", url: "https://rbi.org.in/scripts/WSSView.aspx?Id=28927" },
     stance: "Calibrated tightening",
     nextMpc: "3–5 February 2027",
     rates: [
@@ -24,16 +26,18 @@ window.AK_DATA = {
       { name: "Cash reserve ratio", value: 3.00 },
       { name: "Statutory liquidity ratio", value: 18.00 }
     ],
-    /* Ranges across banks, as published on the RBI home page */
+    /* RBI Weekly Statistical Supplement of 25 Dec 2026, week ended 18 Dec, also checked against Current Rates. */
+    rangeDate: "18 December 2026",
     marketRanges: [
       { name: "Savings deposit rate", low: 2.50, high: 2.50, kind: "save" },
-      { name: "Term deposit rate, over 1 year", low: 6.00, high: 6.80, kind: "save" },
-      { name: "MCLR, overnight", low: 7.85, high: 8.20, kind: "borrow" },
-      { name: "Base rate", low: 8.40, high: 10.00, kind: "borrow" }
+      { name: "Term deposit rate, over 1 year", low: 6.00, high: 7.15, kind: "save" },
+      { name: "MCLR, overnight", low: 7.95, high: 8.20, kind: "borrow" },
+      { name: "Base rate", low: 8.40, high: 10.20, kind: "borrow" }
     ]
   },
 
   /* ---------- Repo rate history (RBI MPC decisions) ---------- */
+  repoSource: { label: "RBI historical policy rates, Table 40", url: "https://rbi.org.in/Scripts/PublicationsView.aspx?id=23865" },
   repoHistory: [
     ["2016-01-01", 6.75], ["2016-04-05", 6.50], ["2016-10-04", 6.25], ["2017-08-02", 6.00],
     ["2018-06-06", 6.25], ["2018-08-01", 6.50], ["2019-02-07", 6.25], ["2019-04-04", 6.00],
@@ -47,6 +51,8 @@ window.AK_DATA = {
   /* ---------- SBI MCLR (sbi.bank.in, MCLR + MCLR historical data) ---------- */
   sbi: {
     source: { label: "State Bank of India: MCLR", url: "https://sbi.bank.in/web/interest-rates/interest-rates/mclr" },
+    lendingSource: { label: "SBI interest rates", url: "https://sbi.bank.in/en/web/interest-rates" },
+    pricingReport: { label: "15 December rate changes in Mint", url: "https://www.livemint.com/money/personal-finance/sbi-lending-rates-rise-by-50-bps-check-revised-eblr-rllr-and-mclr-rates-and-their-impact-on-loan-emis-11797415052301.html?openSearch=true" },
     historySource: { label: "SBI MCLR historical data", url: "https://sbi.bank.in/web/interest-rates/interest-rates/mclr-historical-data" },
     eblr: { value: "8.65% + CRP + BSP", effective: "15 December 2026", previous: "8.15% + CRP + BSP",
             source: { label: "SBI: EBLR historical data", url: "https://sbi.bank.in/web/interest-rates/eblr-historical-data" } },
@@ -89,41 +95,56 @@ window.AK_DATA = {
   /* ---------- India vs world ---------- */
   global: {
     policyRates: {
-      asOf: "India 4 Dec, US 9 Dec, UK and euro area 17 Dec, Japan mid-November 2026",
-      source: { label: "RBI, 4 Dec 2026; Federal Reserve, 9 Dec 2026; Bank of England and ECB, 17 Dec 2026; KPMG central bank scanner, Nov 2026 (Japan)", url: "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm" },
+      asOf: "Policy rates as of 28 December 2026. The US figure is the upper end of the target range.",
+      sources: [
+        { label: "RBI, 4 Dec", url: "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64116" },
+        { label: "Federal Reserve, 9 Dec", url: "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm" },
+        { label: "Bank of England, 17 Dec", url: "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/december-2026" },
+        { label: "ECB, 17 Dec", url: "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/key_ecb_interest_rates/html/index.en.html" },
+        { label: "Bank of Japan, 18 Dec", url: "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261218a.pdf" }
+      ],
       rows: [
         { country: "India", bank: "RBI repo rate", value: 6.00, highlight: true },
         { country: "United Kingdom", bank: "Bank Rate", value: 4.00 },
-        { country: "United States", bank: "Fed funds target (upper bound, 4.00–4.25%)", value: 4.25 },
+        { country: "United States", bank: "Fed funds target (4.00–4.25%)", value: 4.25 },
         { country: "Euro area", bank: "ECB main refinancing rate (from 23 Dec)", value: 2.90 },
-        { country: "Japan", bank: "BoJ short-term rate", value: 1.25 }
+        { country: "Japan", bank: "BoJ overnight call rate target (from 21 Dec)", value: 1.50 }
       ]
     },
     /* World Bank World Development Indicators: latest available year per country */
     savingsVsCredit: {
-      source: { label: "World Bank WDI: NY.GDS.TOTL.ZS and FS.AST.PRVT.GD.ZS", url: "https://data.worldbank.org/" },
+      sources: [{ label: "Gross domestic savings", url: "https://data.worldbank.org/indicator/NY.GDS.TOTL.ZS" }, { label: "Domestic credit to the private sector", url: "https://data.worldbank.org/indicator/FS.AST.PRVT.GD.ZS" }],
+      release: "16 December 2026",
       rows: [
-        { country: "India", savings: 32.6, sYear: 2025, credit: 44.0, cYear: 2025, highlight: true },
-        { country: "China", savings: 43.3, sYear: 2024, credit: 194.3, cYear: 2024 },
+        { country: "India", savings: 32.3, sYear: 2025, credit: 44.0, cYear: 2025, highlight: true },
+        { country: "China", savings: 43.1, sYear: 2025, credit: 194.3, cYear: 2024 },
         { country: "Vietnam", savings: 37.4, sYear: 2025, credit: 125.0, cYear: 2022 },
         { country: "Indonesia", savings: 37.2, sYear: 2025, credit: 36.3, cYear: 2025 },
-        { country: "South Korea", savings: 34.3, sYear: 2025, credit: 160.4, cYear: 2024 },
+        { country: "South Korea", savings: 34.4, sYear: 2025, credit: 159.9, cYear: 2024 },
         { country: "Japan", savings: 26.8, sYear: 2024, credit: 188.7, cYear: 2025 },
-        { country: "Germany", savings: 24.3, sYear: 2025, credit: 77.3, cYear: 2023 },
+        { country: "Germany", savings: 23.6, sYear: 2025, credit: 76.6, cYear: 2023 },
         { country: "United States", savings: 18.5, sYear: 2024, credit: 201.3, cYear: 2025 },
-        { country: "United Kingdom", savings: 18.3, sYear: 2025, credit: 112.4, cYear: 2024 },
+        { country: "United Kingdom", savings: 18.4, sYear: 2025, credit: 111.8, cYear: 2024 },
         { country: "Brazil", savings: 17.4, sYear: 2025, credit: 75.1, cYear: 2025 },
-        { country: "South Africa", savings: 15.3, sYear: 2025, credit: 89.5, cYear: 2024 },
-        { country: "World", savings: 26.9, sYear: 2024, credit: 140.3, cYear: 2024, world: true }
+        { country: "South Africa", savings: 15.1, sYear: 2025, credit: 85.4, cYear: 2024 },
+        { country: "World", savings: 26.8, sYear: 2024, credit: 140.1, cYear: 2024, world: true }
       ]
     }
   },
 
   /* ---------- News: newest first. Keep each summary factual and short ---------- */
   news: [
+    { date: "2026-12-20", tag: "Bank rates",
+      title: "South Indian Bank raises its one-year MCLR to 9.60%",
+      summary: "The one-year rate rose by 5 basis points from 9.55% on 20 December. The bank set its overnight MCLR at 8.30%, one month at 8.65%, three months at 9.35% and six months at 9.40%.",
+      source: "South Indian Bank filing with NSE, 18 December", url: "https://archives.nseindia.com/corporate/SOUTHBANK_18122026150124_SD_MCL_18122026.pdf" },
+    { date: "2026-12-18", tag: "Global",
+      title: "Bank of Japan raises its overnight rate target to around 1.50%",
+      summary: "The Bank of Japan voted 7–2 on 18 December to raise its target for the uncollateralised overnight call rate from around 1.25% to around 1.50%. The new target took effect on 21 December.",
+      source: "Bank of Japan", url: "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261218a.pdf" },
     { date: "2026-12-17", tag: "Global",
-      title: "ECB raises rates by 25 bps; Bank of England holds at 4%",
-      summary: "The ECB's deposit facility rate rises to 2.75% and its main refinancing rate to 2.90%, from 23 December. The Bank of England kept Bank Rate at 4% on a 5–4 vote; four members wanted 4.25%. The US Fed raised its target range to 4.00–4.25% on 9 December.",
+      title: "ECB raises rates by 25 bps and the Bank of England holds at 4%",
+      summary: "The ECB raised its deposit rate to 2.75% and its main refinancing rate to 2.90% from 23 December. The Bank of England voted 5–4 to hold at 4%. Four members preferred 4.25%. The US Federal Reserve raised its target range to 4.00–4.25% on 9 December.",
       source: "European Central Bank", url: "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/key_ecb_interest_rates/html/index.en.html" },
     { date: "2026-12-15", tag: "Bank rates",
       title: "SBI raises EBLR by 50 bps and MCLR by up to 15 bps",
@@ -131,71 +152,71 @@ window.AK_DATA = {
       source: "State Bank of India", url: "https://sbi.bank.in/web/interest-rates/interest-rates/mclr" },
     { date: "2026-12-08", tag: "Bank rates",
       title: "PNB, Canara Bank and HDFC Bank pass on the repo rate rise",
-      summary: "PNB's repo-linked lending rate rises to 8.85% from 8.35% and Canara Bank's EBLR to 8.75% from 8.25%, both from 5 December. HDFC Bank's base rate moves to 8.75% from 7 December. SBI's EBLR is still 8.15%, unchanged since 15 October.",
+      summary: "On 5 December, PNB raised its repo-linked lending rate from 8.35% to 8.85% and Canara Bank raised its EBLR from 8.25% to 8.75%. HDFC Bank raised its base rate to 8.75% on 7 December.",
       source: "PSU Connect", url: "https://www.psuconnect.in/bank-news/six-banks-including-hdfc-and-pnb-hike-lending-rates-after-rbi-raises-repo-rate-to-6-percent/69078" },
     { date: "2026-12-08", tag: "Credit markets",
       title: "Government borrowing cost rises after the rate hike",
       summary: "The government raised ₹36,000 crore through 15-year and 50-year bonds at a weighted average cost of 7.67%, up from 7.46%. Banking system liquidity was in surplus at about ₹1.4 lakh crore, but advance tax outflows are expected to tighten it.",
-      source: "ANI, via WebIndia123", url: "https://news.webindia123.com/news/Articles/Business/20261208/4529729.html" },
+      source: "ANI via Indian Economic Observer", url: "https://www.indianeconomicobserver.com/news/indian-10-year-bond-yield-seen-trading-at-720-740-as-global-cues-weigh-report20261208081923/" },
     { date: "2026-12-04", tag: "Policy",
       title: "RBI raises repo rate by 50 bps to 6.00%, its second rise in two meetings",
       summary: "The MPC voted 5–1 for the increase (one member preferred 25 bps) and kept its calibrated tightening stance. SDF is now 5.75%; MSF and Bank Rate 6.25%. The RBI projects 2026-27 CPI inflation at 5.3% and GDP growth at 7.5%. The next meeting is on 3–5 February 2027.",
       source: "Reserve Bank of India", url: "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64116" },
     { date: "2026-12-04", tag: "Bank rates",
       title: "Public sector banks raise repo-linked lending rates by 50 bps",
-      summary: "From 5 December: Bank of Baroda to 8.65%, Indian Bank to 8.70%, Indian Overseas Bank to 8.85%; Bank of India to 8.85% with immediate effect. SBI had not published a revised EBLR as of 6 December.",
+      summary: "Bank of Baroda raised its repo-linked rate to 8.65%, Indian Bank to 8.70% and Indian Overseas Bank to 8.85% from 5 December. Bank of India announced an immediate increase to 8.85%.",
       source: "Press Trust of India, via Siasat", url: "https://www.siasat.com/many-banks-raise-lending-rates-after-rbis-50-bps-hike-3593615/" },
     { date: "2026-12-04", tag: "Credit markets",
       title: "RBI opens a single route for foreign investment in corporate bonds",
-      summary: "A Single Access Route replaces the General Route and the Voluntary Retention Route for fresh FPI investment in corporate debt, with no investment ceiling, issue-wise limit or minimum residual maturity. Banks will also be allowed to issue general-purpose bonds; draft directions will follow.",
+      summary: "The RBI announced a Single Access Route for new foreign portfolio investment in corporate debt, excluding money market instruments. It removes the investment ceiling, issue-wise limit and minimum remaining maturity for eligible investments. The RBI also proposed allowing banks to issue general-purpose bonds.",
       source: "Reserve Bank of India", url: "https://rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64118" },
     { date: "2026-12-04", tag: "Credit markets",
       title: "Long-dated bond yields rise after the hike, state bond spreads widen",
       summary: "The 15-year government bond yield was 7.50% and the 40-year 7.82%, up 20–25 bps over the month. State bond spreads widened to 75–85 bps from about 65 bps. Market participants quoted expect the repo rate to peak around 6.25%.",
-      source: "AIR News", url: "https://www.airnews.in/articles/a9ff64d87f-rbi-rate-hike-pushes-india-long-bond-yields-to-7-82-spreads-widen?feed=stocks" },
+      source: "AirNews.in", url: "https://www.airnews.in/articles/a9ff64d87f-rbi-rate-hike-pushes-india-long-bond-yields-to-7-82-spreads-widen?feed=stocks" },
     { date: "2026-12-03", tag: "Bank rates",
       title: "Indian Bank lifts one-month MCLR ahead of the policy",
-      summary: "The one-month MCLR rises to 8.35% from 8.30%. Overnight (8.00%), three-month (8.60%), six-month (8.85%) and one-year (8.95%) MCLRs are unchanged.",
+      summary: "From 3 December, Indian Bank raised its one-month MCLR from 8.30% to 8.35%. Overnight stayed at 8.00%, three months at 8.60%, six months at 8.85% and one year at 8.95%.",
       source: "Equitybulls", url: "https://www.equitybulls.com/news/379966/indian-bank-revises-mclr-tblr-effective-december-3" },
     { date: "2026-11-23", tag: "Credit markets",
       title: "Companies tap bond market ahead of a possible further rate rise",
-      summary: "Corporates raised close to ₹90,000 crore through bond private placements in November, as AAA yields eased 20–30 bps during the month.",
+      summary: "By 23 November, companies had raised nearly ₹90,000 crore through private bond placements that month. AAA corporate bond yields had fallen by about 20–30 basis points.",
       source: "Reuters, via Lapaas Voice", url: "https://lapaasvoice.com/indian-companies-rush-to-raise-2-7-billion-through-bonds-ahead-of-expected-rbi-rate-hike" },
     { date: "2026-11-22", tag: "Credit markets",
       title: "Financing flows to the commercial sector rise sharply in H1 FY2026-27",
       summary: "RBI data put total resource flows to the commercial sector at ₹25.29 lakh crore in April–September 2026, against ₹16.26 lakh crore a year earlier.",
-      source: "Telangana Today, citing RBI Bulletin", url: "https://telanganatoday.com/costlier-loans-challenge-corporate-financing-381acef1" },
+      source: "RBI Bulletin", url: "https://rbi.org.in/Scripts/BS_ViewBulletin.aspx?Id=24516" },
     { date: "2026-11-20", tag: "Bank rates",
       title: "South Indian Bank raises MCLR by 5 bps",
-      summary: "Revised MCLRs range from 8.25% to 9.55%, with the one-year rate at 9.55%.",
+      summary: "From 20 November, the bank’s MCLR ranged from 8.25% overnight to 9.55% for one year. The bank revised these rates again on 20 December.",
       source: "Reuters, via TradingView", url: "https://www.tradingview.com/news/reuters.com,2026:newsml_FWN46Z04T:0-south-indian-bank-revises-one-year-mclr-to-9-55-effective-nov-20/" },
     { date: "2026-11-15", tag: "Bank rates",
       title: "SBI leaves MCLR unchanged in November review",
       summary: "SBI's one-year MCLR stays at 8.85% after October's 15 bps increase.",
-      source: "State Bank of India", url: "https://sbi.bank.in/web/interest-rates/interest-rates/mclr" },
+      source: "State Bank of India historical rates", url: "https://sbi.bank.in/web/interest-rates/interest-rates/mclr-historical-data" },
     { date: "2026-11-12", tag: "Bank rates",
       title: "Bank of Baroda raises MCLR by up to 20 bps",
       summary: "Three- and six-month MCLRs move to 8.50% and 8.70%. The overnight rate is unchanged at 7.85%.",
-      source: "NewsBytes", url: "https://www.newsbytesapp.com/news/business/bank-of-baroda-to-hike-mclr-rates-from-november-12-2026/tldr" },
+      source: "Bank of Baroda", url: "https://bankofbaroda.bank.in/interest-rate-and-service-charges/retail-loans-interest-rates/mclr-historical-data" },
     { date: "2026-11-07", tag: "Bank rates",
       title: "HDFC Bank raises MCLR across tenors",
       summary: "Increases of 5–15 bps, with the one-year MCLR reported at 8.45%. Several other banks raised rates in November.",
       source: "Zee Business", url: "https://www.zeebiz.com/hindi/banking/bank-loan-interest-rates-november-2026-hdfc-bank-pnb-and-4-others-hike-mclr-268654" },
     { date: "2026-10-15", tag: "Bank rates",
-      title: "SBI raises MCLR by 15 bps and EBLR by 25 bps",
-      summary: "One-year MCLR rises to 8.85%. EBLR moves to 8.15% + CRP + BSP following the repo rate increase.",
+      title: "SBI raises selected MCLRs by 15 bps and EBLR by 25 bps",
+      summary: "SBI raised its one-year MCLR to 8.85% and its EBLR to 8.15% plus CRP and BSP on 15 October. Overnight and one-month MCLR stayed at 7.85%.",
       source: "State Bank of India", url: "https://sbi.bank.in/web/interest-rates/eblr-historical-data" },
     { date: "2026-10-07", tag: "Policy",
       title: "RBI raises repo rate to 5.50%, its first increase since February 2023",
       summary: "The MPC voted unanimously for a 25 bps rise and changed its stance to calibrated tightening. SDF is 5.25%; MSF and Bank Rate are 5.75%.",
       source: "Reserve Bank of India", url: "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63839" },
-    { date: "2026-03-31", tag: "Credit markets",
-      title: "Bank credit up 18% and NBFC credit up 16.6% year on year",
-      summary: "EY's H1 2026 private credit update also reports large-corporate credit growth of 14% as of March 2026.",
+    { date: "2026-05-31", tag: "Credit markets",
+      title: "Bank credit grew 18% in May and NBFC credit grew 16.6% in March",
+      summary: "EY’s half-year review puts annual growth in bank credit at 18% and large corporate credit at 14% in May 2026. Its 16.6% figure for NBFC credit covers the year to March 2026.",
       source: "EY India", url: "https://www.ey.com/content/dam/ey-unified-site/ey-com/en-in/insights/strategy-transactions/documents/2026/ey-private-credit-in-india-h1-2026-update.pdf" },
     { date: "2026-03-21", tag: "MSME",
       title: "Government revises Mutual Credit Guarantee Scheme for MSME manufacturers and exporters",
       summary: "The changes aim to widen credit for plant, machinery and equipment purchases, including by exporter MSMEs.",
-      source: "All India Radio News", url: "https://www.newsonair.gov.in/government-revises-mutual-credit-guarantee-scheme-to-support-msme-manufacturers-exporters" }
+      source: "Ministry of Finance", url: "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2243388&lang=1&reg=3" }
   ]
 };
