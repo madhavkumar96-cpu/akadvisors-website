@@ -22,7 +22,7 @@ window.AK_CHECKLISTS = {
           ["Net worth statements of promoters and guarantors", ""]
         ]},
         { "title": "Existing borrowings", "items": [
-          ["Schedule of all existing loans: lender, facility, limit, outstanding, rate, repayment and security", "Use the Existing debt sheet in our workbook"],
+          ["Schedule of all existing loans: lender, facility, limit, outstanding, rate, repayment and security", ""],
           ["Sanction letters for current facilities", ""],
           ["Latest loan account statements and repayment track record", ""],
           ["Credit bureau consent for the company and promoters", "Lenders pull CIBIL and other bureau reports"]
@@ -35,7 +35,7 @@ window.AK_CHECKLISTS = {
       "groups": [
         { "title": "Project", "items": [
           ["Detailed project report: rationale, capacity, market, implementation schedule", ""],
-          ["Project cost breakdown and means of finance, with evidence of promoter contribution", "Use the Project cost sheet in our workbook"],
+          ["Project cost breakdown and means of finance, with evidence of promoter contribution", ""],
           ["Quotations or purchase orders for plant and machinery", ""],
           ["Civil works estimate certified by an architect or chartered engineer", ""],
           ["Statutory approvals: building plan, pollution consent, factory licence and others as applicable", ""],
@@ -57,7 +57,7 @@ window.AK_CHECKLISTS = {
           ["Ageing of receivables and payables", ""],
           ["Top customers and suppliers, with share of sales and purchases", ""],
           ["Order book or sales pipeline", ""],
-          ["Assessment of working capital requirement (holding levels, operating cycle)", "Our workbook has a Working capital sheet"]
+          ["Assessment of working capital requirement (holding levels, operating cycle)", ""]
         ]},
         { "title": "Existing limits", "items": [
           ["Current sanctioned limits, drawing power and utilisation for the last 12 months", ""],
